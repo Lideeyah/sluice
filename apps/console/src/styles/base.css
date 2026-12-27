@@ -81,7 +81,8 @@ a:hover {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.t-data {
+.t-data,
+code {
   font: 400 var(--text-data) / 20px var(--font-data);
   font-variant-numeric: tabular-nums;
 }
@@ -92,8 +93,7 @@ a:hover {
 /* Ledger data is shown character for character. */
 .t-data,
 .t-data-lg,
-code,
-pre {
+code {
   font-variant-ligatures: none;
 }
 .muted {

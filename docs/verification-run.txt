@@ -1,5 +1,5 @@
-Sluice verification, 2026-12-27T23:17:27.654Z
-Commit b083336, Node v24.13.0, Stellar testnet
+Sluice verification, 2026-12-27T23:26:07.734Z
+Commit 4c003d5, Node v24.13.0, Stellar testnet
 PASS  0  Types and unit tests pass (4.4s)
 
 Routing correctness
@@ -10,47 +10,47 @@ PASS  4  A classic operation is never built for a contract destination (0.0s)
           8 transactions decoded from their encoded bytes
 
 Live ledger
-PASS  5  A transfer to a muxed contract address settles on testnet (15.2s)
-          1f1643a0cfe0413457a3b88adba84d2f0dfad594f4b077801ef6805cd7060132
-PASS  6  The recorded to_muxed_id is the id in the address (0.5s)
-          to_muxed_id 9223492293549294272 in ledger 6477966
-PASS  7  The vault credits that customer and no other (1.2s)
-PASS  8  A transfer settles for each of the four address classes (29.1s)
-          muxed-contract  1f1643a0cfe0413457a3b88adba84d2f0dfad594f4b077801ef6805cd7060132
-          classic         fd4814aed88f42169490fb9866305999c712f6cb76a55a0c095662488efd2b9f
-          muxed           e85db7db18882a02bb7296ef3fe8be8996aa50ab91ffb2c06a65939c3bce6015
-          contract        a67b3eca96cfaa1a40e94bdcfe204a2d946e10a37418bafab32c324760b8a63b
-PASS  9  Repeating a release never submits twice (19.5s)
+PASS  5  A transfer to a muxed contract address settles on testnet (12.8s)
+          c9aaaab134c82dd86ec105da25c23cf6ff02f79edaa975fe02f22c71e2cecba7
+PASS  6  The recorded to_muxed_id is the id in the address (0.6s)
+          to_muxed_id 9223399743712019027 in ledger 6478069
+PASS  7  The vault credits that customer and no other (2.7s)
+PASS  8  A transfer settles for each of the four address classes (31.4s)
+          muxed-contract  c9aaaab134c82dd86ec105da25c23cf6ff02f79edaa975fe02f22c71e2cecba7
+          classic         c95664d7ef2503b4aba8c960b5fd9303ebafd194868da2eff3b8fce6cc3e79c9
+          muxed           b045b5e3c33a17a8918db446c2614f84d1a50271bce0f8b5ec3b29ee5c8dcdba
+          contract        1088088025c510890ec1eb4e32e4d52af85a8ad9b62e9b000061e994ff871d6f
+PASS  9  Repeating a release never submits twice (20.5s)
           6 release requests, 1 transaction from the paying account
 
 Interface
-PASS 13  The seven-step walk completes in the console on an empty database (37.7s)
+PASS 13  The seven-step walk completes in the console on an empty database (38.5s)
           2 clicks from first screen to receipt, nothing typed
-          ae0e69f5e482a663081e30f16ad1630bff532502531169d8f5ed98e4c6c1b124
+          0c81a7e744a3b9950abb11cc9e7a10fa8cd67400e7d5ea61b50aee6e9a2e6da8
 PASS 14  The route card answers a muxed contract address within 500ms (0.6s)
           6ms
-PASS 15  The receipt appears only once the ledger's record has arrived (11.8s)
+PASS 15  The receipt appears only once the ledger's record has arrived (10.8s)
 PASS 16  The main flow uses no protocol terms (1.2s)
           13 screens read
-PASS 17  No serious or critical accessibility problems on any route (29.1s)
+PASS 17  No serious or critical accessibility problems on any route (31.4s)
           13 screens, and 19 controls reached by keyboard
-PASS 18  Every route is captured in light and dark at 1280x800 (22.4s)
+PASS 18  Every route is captured in light and dark at 1280x800 (25.4s)
 
 Design conformance
 PASS 19  Every colour, type size, radius and spacing value is a design token (0.0s)
           213 values checked in the compiled CSS
-PASS 20  Reduced motion keeps the fades and drops every movement (0.4s)
+PASS 20  Reduced motion keeps the fades and drops every movement (0.5s)
 
 Adoption
-PASS 21  The documented install line and example work, and the old path does not (19.7s)
-          9a4c01206c7d2ca4bc238d4693482daf96c4dc360aeb1d52508c87429beedad7
+PASS 21  The documented install line and example work, and the old path does not (23.3s)
+          0d7760f85a3d47ba3bfc2baaccb6b28ef51597cda0f543b04b99ca7c0438a374
 
 Completeness
-PASS 10  Every hash in the documents and the evidence is on the live network (8.3s)
+PASS 10  Every hash in the documents and the evidence is on the live network (7.6s)
           18 hashes found on Horizon, 9 proofs matched to their events
 PASS 11  Nothing in the repository is unfinished or made up (0.1s)
           96 files read
-PASS 12  A clean clone installs, builds and starts with one command (39.4s)
-          pnpm start, then a funded account and vault CBD5N7HI5HF4FDOSWRGZ6I7HHA2XINJFJFIDMB5GLVEH5VABUMZXGH53
+PASS 12  A clean clone installs, builds and starts with one command (40.0s)
+          pnpm start, then a funded account and vault CDJTRJBMXVJMPLWSFZPF5QICMAIVCYSNF2H3BQEOCEEMTBQTLPDB53FQ
 
 All checks passed.

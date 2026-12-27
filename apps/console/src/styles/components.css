@@ -500,10 +500,6 @@
   top: var(--s-12);
   right: var(--s-12);
 }
-code {
-  font: 400 var(--text-data) / 20px var(--font-data);
-}
-
 .facts {
   display: grid;
   gap: var(--s-12);
