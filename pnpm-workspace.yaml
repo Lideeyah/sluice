@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - apps/*
+
+# A fresh clone installs itself the first time any script runs, so the
+# documented setup really is one command.
+verifyDepsBeforeRun: install
+
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true

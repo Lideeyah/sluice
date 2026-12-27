@@ -1,0 +1,23 @@
+{
+  "name": "sluice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The withdrawal path to Stellar muxed contract addresses.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "build": "pnpm --filter @sluice/core build && pnpm --filter @sluice/core pack-tarball && pnpm --filter @sluice/console build && pnpm --filter @sluice/server build",
+    "dev": "pnpm --filter @sluice/core build && pnpm --parallel --filter @sluice/server --filter @sluice/console dev",
+    "typecheck": "pnpm -r typecheck && tsc -p scripts/tsconfig.json",
+    "test": "pnpm --filter @sluice/core test && pnpm --filter @sluice/server test",
+    "test:live": "pnpm --filter @sluice/server test:live",
+    "test:contracts": "cargo test --manifest-path contracts/Cargo.toml",
+    "contracts:build": "node scripts/build-contracts.mjs",
+    "matrix": "tsx scripts/settle-matrix.ts",
+    "evidence": "tsx scripts/evidence.ts",
+    "verify": "tsx scripts/verify.ts"
+  }
+}

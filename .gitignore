@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+.env
+data/
+*.tgz
+*.tsbuildinfo
+*.log
+.DS_Store
+test-results/
+playwright-report/
+test_snapshots/
