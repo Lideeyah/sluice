@@ -1,0 +1,28 @@
+{
+  "name": "@sluice/server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx watch src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --exclude test/live.test.ts",
+    "test:live": "vitest run test/live.test.ts"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24.19.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@sluice/core": "workspace:*",
+    "@stellar/stellar-sdk": "17.5.0",
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  }
+}

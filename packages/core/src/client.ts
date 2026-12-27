@@ -68,7 +68,13 @@ export interface Receipt {
 }
 
 export type Lookup =
-  | { status: "unknown"; ledgerClosedAt: number }
+  | {
+      status: "unknown";
+      /** Close time of the newest ledger searched, in Unix seconds. */
+      ledgerClosedAt: number;
+      /** Close time of the oldest ledger the network still keeps, in Unix seconds. */
+      oldestLedgerClosedAt: number;
+    }
   | { status: "settled"; receipt: Receipt }
   | { status: "failed"; problem: Problem };
 
@@ -210,7 +216,11 @@ export function createSluice(config: SluiceConfig): Sluice {
   async function lookup(hash: string): Promise<Lookup> {
     const response = await reading(() => server.getTransaction(hash));
     if (response.status === rpc.Api.GetTransactionStatus.NOT_FOUND) {
-      return { status: "unknown", ledgerClosedAt: Number(response.latestLedgerCloseTime) };
+      return {
+        status: "unknown",
+        ledgerClosedAt: Number(response.latestLedgerCloseTime),
+        oldestLedgerClosedAt: Number(response.oldestLedgerCloseTime),
+      };
     }
     if (response.status === rpc.Api.GetTransactionStatus.FAILED) {
       return {
