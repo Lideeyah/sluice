@@ -333,20 +333,24 @@ async function completeness(): Promise<void> {
       detached: true,
     });
     let output = "";
+    let exited: number | null | undefined;
+    child.on("exit", (code) => (exited = code));
     child.stdout.on("data", (chunk: Buffer) => (output += chunk));
     child.stderr.on("data", (chunk: Buffer) => (output += chunk));
     try {
       const client = new Client(`http://localhost:${port}`);
-      await until("the clone to answer", async () => (await client.overview()).operator, 240_000).catch((error: Error) => {
+      const answered = async () => exited !== undefined || (await client.overview()).operator;
+      await until("the clone to answer", answered, 240_000).catch((error: Error) => {
         throw new Error(`${error.message}\n${output.slice(-1_500)}`);
       });
+      assert(exited === undefined, `pnpm start stopped with code ${exited}:\n${output.slice(-1_500)}`);
       const page = await (await fetch(client.url)).text();
       assert(page.includes('<div id="root">'), "The console was not served");
       const overview = await client.ready();
       return `pnpm start, then a funded account and vault ${overview.samples.vault}`;
     } finally {
       // The whole process group, so that the service under pnpm stops too.
-      process.kill(-child.pid!, "SIGTERM");
+      if (exited === undefined) process.kill(-child.pid!, "SIGTERM");
       await sleep(1_500);
       rmSync(directory, { recursive: true, force: true, maxRetries: 5 });
     }

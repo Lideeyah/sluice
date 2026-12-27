@@ -34,6 +34,8 @@ const TYPE_SIZES = new Set([32, 20, 15, 13, 11]);
 const LINE_HEIGHTS = new Set([36, 26, 22, 18, 14, 20]);
 const RADII = new Set([4, 8, 12]);
 const SPACING = new Set([0, 4, 8, 12, 16, 24, 32, 48, 64]);
+/** The one layout measurement section 8 fixes. It is only allowed by name. */
+const RAIL = { name: "--rail", value: "240px" };
 const FAMILIES = ["Switzer", "JetBrains Mono"];
 
 const COLOUR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\)/gi;
@@ -80,6 +82,9 @@ export function checkDesign(css: string): { checked: number; problems: string[] 
     if (!actual || normal(actual) !== normal(value)) problems.push(`${name} is ${actual ?? "missing"}, and should be ${value}`);
   }
 
+  checked++;
+  if (tokens.get(RAIL.name) !== RAIL.value) problems.push(`${RAIL.name} should be ${RAIL.value}`);
+
   const resolve = (value: string): string => {
     let text = value;
     for (let i = 0; i < 10 && text.includes("var("); i++) {
@@ -97,7 +102,8 @@ export function checkDesign(css: string): { checked: number; problems: string[] 
 
     for (const [literal] of value.matchAll(COLOUR_LITERAL)) {
       checked++;
-      if (!allowed.has(normal(literal))) report(`Colour ${literal} is not a token`);
+      // The build tool writes `transparent` as #0000.
+      if (normal(literal) !== "0,0,0,0.00" && !allowed.has(normal(literal))) report(`Colour ${literal} is not a token`);
     }
     if (COLOUR_PROPERTY.test(prop) || prop.startsWith("--")) {
       const name = COLOUR_NAME.exec(value.replace(/var\([^)]*\)/g, ""));
@@ -129,7 +135,7 @@ export function checkDesign(css: string): { checked: number; problems: string[] 
         if (!(unit === "%" && n === 50) && n !== 0 && !(unit === "px" && RADII.has(n))) report(`Radius ${text} is not a token`);
       }
     }
-    if (SPACING_PROPERTY.test(prop) || /^--s-/.test(prop)) {
+    if ((SPACING_PROPERTY.test(prop) && value !== `var(${RAIL.name})`) || /^--s-/.test(prop)) {
       checked++;
       for (const { n, unit, text } of lengths(resolve(value))) if ((n !== 0 && unit !== "px") || !SPACING.has(n)) report(`Spacing ${text} is not a step`);
     }
