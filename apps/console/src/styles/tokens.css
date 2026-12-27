@@ -1,0 +1,157 @@
+/* Every value here comes from the design system. Nothing outside this file may
+   use a literal colour, type size, radius or spacing step. */
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --ground: #f4f6f8;
+  --surface: #ffffff;
+  --surface-sunken: #edf0f3;
+  --line: #dce2e8;
+  --line-strong: #c2cbd4;
+
+  --ink: #141a20;
+  --ink-muted: #5a6673;
+  --ink-faint: #8a96a3;
+
+  --action: #1b5e8c;
+  --action-hover: #16507a;
+  --action-press: #113f61;
+  --action-ring: rgba(27, 94, 140, 0.28);
+  --on-action: #ffffff;
+
+  --state-settled: #2f6b4f;
+  --state-settled-bg: #e8f1ec;
+  --state-pending: #8a6a1f;
+  --state-pending-bg: #f7f1e2;
+  --state-blocked: #9a4a3c;
+  --state-blocked-bg: #f6ebe8;
+  --state-neutral: #5a6673;
+  --state-neutral-bg: #edf0f3;
+
+  --class-g: #5a6673;
+  --class-c: #4a5c8c;
+  --class-m: #6b5b8c;
+  --class-w: #1b5e8c;
+
+  --shadow-pop: 0 2px 8px rgba(20, 26, 32, 0.08);
+  --shadow-modal: 0 16px 48px rgba(20, 26, 32, 0.18);
+
+  --font-ui: "Switzer", ui-sans-serif, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display: 32px;
+  --text-title: 20px;
+  --text-body: 15px;
+  --text-label: 13px;
+  --text-micro: 11px;
+  --text-data: 13px;
+  --text-data-lg: 15px;
+
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --base: 200ms;
+  --slow: 320ms;
+  --stagger: 40ms;
+
+  --rise-panel: 8px;
+  --rise-sheet: 24px;
+
+  --rail: 240px;
+  --content: 1120px;
+  --aside: 380px;
+  --reading: 720px;
+  --control: 40px;
+  --row: 44px;
+}
+
+/* The ground and ink pairs swap. Surfaces, lines and status tones are mixed from
+   the same two ends, which keeps every hue and introduces no new colour. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #f4f6f8;
+  --night: #141a20;
+
+  --ground: var(--night);
+  --surface: color-mix(in srgb, var(--paper) 5%, var(--night));
+  --surface-sunken: color-mix(in srgb, var(--paper) 2%, var(--night));
+  --line: color-mix(in srgb, var(--paper) 14%, var(--night));
+  --line-strong: color-mix(in srgb, var(--paper) 28%, var(--night));
+
+  --ink: var(--paper);
+  --ink-muted: color-mix(in srgb, var(--paper) 66%, var(--night));
+  --ink-faint: #8a96a3;
+
+  --action: #3e8fc4;
+  --action-hover: color-mix(in srgb, var(--action) 88%, var(--paper));
+  --action-press: color-mix(in srgb, var(--action) 76%, var(--paper));
+  --action-ring: color-mix(in srgb, var(--action) 50%, transparent);
+  --on-action: var(--night);
+
+  --state-settled: color-mix(in srgb, #2f6b4f 50%, var(--paper));
+  --state-settled-bg: color-mix(in srgb, #2f6b4f 24%, var(--night));
+  --state-pending: color-mix(in srgb, #8a6a1f 50%, var(--paper));
+  --state-pending-bg: color-mix(in srgb, #8a6a1f 24%, var(--night));
+  --state-blocked: color-mix(in srgb, #9a4a3c 50%, var(--paper));
+  --state-blocked-bg: color-mix(in srgb, #9a4a3c 24%, var(--night));
+  --state-neutral: var(--ink-muted);
+  --state-neutral-bg: var(--line);
+
+  --class-g: #8a96a3;
+  --class-c: color-mix(in srgb, #4a5c8c 70%, var(--paper));
+  --class-m: color-mix(in srgb, #6b5b8c 70%, var(--paper));
+  --class-w: var(--action);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rise-panel: 0px;
+    --rise-sheet: 0px;
+    --stagger: 0ms;
+  }
+}

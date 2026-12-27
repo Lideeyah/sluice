@@ -156,6 +156,22 @@ export function checkMemo(destinationClass: DestinationClass, memo: MemoInput | 
   }
 }
 
+/** Whether an asset can reach an address class at all, on its own for the same reason. */
+export function checkAsset(
+  destinationClass: DestinationClass,
+  asset: Pick<AssetSnapshot, "kind" | "contractDeployed">,
+  fallbackDestination?: string,
+): Problem | undefined {
+  const carriesId = destinationClass === "muxed" || destinationClass === "muxed-contract";
+  if (asset.kind === "token") {
+    return carriesId ? withFallback("TOKEN_CANNOT_CARRY_ID", fallbackDestination) : undefined;
+  }
+  const needsContract = routeFor(destinationClass).route === "contract-transfer";
+  return needsContract && !asset.contractDeployed
+    ? withFallback("ASSET_CONTRACT_MISSING", fallbackDestination)
+    : undefined;
+}
+
 export function toMemo(memo: MemoInput): Memo {
   return memo.type === "id" ? Memo.id(memo.value) : Memo.text(memo.value);
 }
@@ -199,7 +215,6 @@ export function plan(input: PlanInput): WithdrawalPlan {
 
   const { explanation, route: classRoute } = routeFor(destination.class);
   const toContract = classRoute === "contract-transfer";
-  const carriesId = destination.id !== undefined;
   const isToken = asset.kind === "token";
   const reasons: Problem[] = [];
 
@@ -210,12 +225,8 @@ export function plan(input: PlanInput): WithdrawalPlan {
     action: "Remove the memo, or send a standard Stellar asset.",
   }));
 
-  // Whether this asset can reach this kind of address at all.
-  if (isToken && carriesId) {
-    reasons.push(withFallback("TOKEN_CANNOT_CARRY_ID", input.fallbackDestination));
-  } else if (toContract && !isToken && !asset.contractDeployed) {
-    reasons.push(withFallback("ASSET_CONTRACT_MISSING", input.fallbackDestination));
-  }
+  const assetProblem = checkAsset(destination.class, asset, input.fallbackDestination);
+  if (assetProblem) reasons.push(assetProblem);
 
   let amount = 0n;
   try {

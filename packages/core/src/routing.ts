@@ -1,7 +1,7 @@
 /** The part that needs no network. Safe to load in a browser. */
 export { classify, encodeMuxed, encodeMuxedContract, MAX_ID } from "./classify.js";
 export type { Destination, DestinationClass } from "./classify.js";
-export { plan, routeFor, checkMemo } from "./plan.js";
+export { plan, routeFor, checkAsset, checkMemo } from "./plan.js";
 export type {
   AssetSnapshot,
   BlockedPlan,
