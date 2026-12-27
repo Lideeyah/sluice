@@ -25,3 +25,60 @@ Every name below was read off the installed 17.5.0 package and then exercised ag
 | Build an asset contract transfer | No helper. Built with `Operation.invokeContractFunction({ contract, function: "transfer", args })` |
 
 `Operation.payment` throws "destination is invalid" for `C…` and `W…`. That is the failure institutions hit today.
+
+## Protocol facts that shaped the design
+
+- **`mint` does not accept a `W…` address.** The brief describes `W…` as valid for a mint by the issuer. On testnet the `mint` function rejects it. An issuer mints to one by calling `transfer`, and the ledger reports that as a `mint` event. The event reader accepts both kinds.
+- **Id zero is a real id.** The event reports `to_muxed_id: 0`. All checks test for presence, never for truthiness.
+- **The network itself rejects a memo on a contract transfer.** This was confirmed by submitting one the SDK would not build.
+- **A contract is not told when it receives an asset.** This decided the shape of the vault, below.
+
+The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
+
+## Library
+
+- **Planning is a pure function.** `plan` takes a snapshot of the accounts and returns data. `createSluice().plan` reads the ledger and calls it. The decision can be tested without a network, stored, and shown again later.
+- **Confirmation trusts the transaction, not the caller.** `confirm` works out what was intended from the signed envelope on the ledger, then compares the event with it. A receipt can be checked from a hash alone.
+- **All blocked reasons are returned, most fundamental first.** The interface shows the first. An integrator can log all of them.
+- **An empty contract address is blocked.** A transfer to a contract that does not exist succeeds on the ledger and the money cannot be recovered.
+- **A memo to an `M…` address is blocked as policy.** The network allows it and ignores the memo, which leaves two references for one payment.
+- **An unused `G…` address is opened when XLM is sent to it.** This uses a create-account operation. An unused `M…` address is blocked, because that operation cannot carry the id.
+- **Classic payments are not simulated by the network,** which only simulates contract calls. The dry run reads both accounts and applies the same rules, and says which of the two methods it used.
+- **There is no path payment route.** The design system lists a badge for it, but nothing in the product converts between assets, so the badge would never appear.
+- **Custom tokens to `G…` and `C…` addresses use the token's own contract.** Without this route the fallback offered for a blocked token would itself be a dead end.
+
+## Service
+
+- **The signed transaction is stored before it is sent.** From that moment a withdrawal has one hash. A repeated request finds the idempotency key and a restart finds the open attempt, so neither can build a second payment.
+- **A transaction is declared lost only when that is certain.** That means a ledger has closed after its time limit without it. Until then the same bytes are sent again.
+- **One payment at a time per account.** Stellar orders an account's transactions strictly. Releases made together wait their turn.
+- **The database enforces the important rules as well.** A withdrawal cannot be marked settled without a hash, a ledger and an event, and cannot have two open attempts.
+- **The operator key comes from the environment.** `pnpm start` writes a new one to `.env`, readable only by the current user. The demo's other parties have keys derived from it, so nothing else is stored.
+- **There is no login, so only this computer may connect.** Requests are checked by host and origin, which also stops another website in the same browser. The network is fixed to testnet.
+- **Unreadable addresses are never stored.** Someone will paste a secret key into a destination field sooner or later.
+- **Topping up opens a new account and merges it,** because the test network's faucet pays each address once.
+- **The provision endpoint also tops up,** with `{"topUp": true}`. `GET /api/demo/balance` was added to read a customer's vault balance.
+
+## Vault
+
+- **`credit` is reported by the owner.** The brief asks for crediting from the transfer event. Contracts cannot read events, so the owner reads the event and reports the token, id, amount and transaction. The contract limits what a wrong report can do: it never credits more than it has received, and never credits one transaction twice.
+- **A sweep leaves customer balances alone.** Moving funds to a treasury does not change what customers are owed. The vault counts swept funds as received so that later deposits can still be credited.
+- **Every installation deploys its own vault** at an address derived from its key. A shared one could not be credited by anyone but its owner.
+- **A second small contract, `contracts/token`,** is a custom token. It exists so that the refusal and the fallback run against a real contract.
+- **The compiled contracts are committed,** so running Sluice does not need Rust.
+
+## Interface
+
+- **The route badge reads `CONTRACT TRANSFER`, not `SAC TRANSFER`.** The design system asks for the second in section 6 and rules out the term in section 11. Section 11 is the hard requirement. The Integrate page uses the technical name.
+- **Timestamps and placeholders use `--ink-muted`.** The specified `--ink-faint` reaches 3:1 on white, and small text needs 4.5:1.
+- **The pending badge has ink text and a coloured dot.** Pending text on the pending tint reaches 4.48:1.
+- **Dark mode adds no colours.** Surfaces, lines and status tones are mixed from the light palette's own ground, ink and status values. Text on the primary button is dark, because white on the raised action colour is 3.5:1.
+- **The dry-run badge has an outline.** The badge and the panel it sits on are specified as the same colour, and this label must not be missed.
+- **The two-click first run** is one press that fills the form and does the dry run, and one that sends.
+- **The evidence page keeps simulated figures inside a settled entry.** The brief asks for simulated items to be marked, and also for nothing without a link to appear. A dry run has no link of its own, so it is shown, marked, beside the transfer that followed it.
+- **Hidden technical detail is not on the page until opened.** This keeps the main flow free of it for screen readers too.
+
+## Tried and dropped
+
+- Reading account existence by planning a payment from the account to itself. It worked, but a direct ledger lookup says what it means.
+- Colouring the select arrows with CSS gradients. The design system has no gradients, so they are drawn icons.

@@ -197,9 +197,15 @@ importers:
       '@stellar/stellar-sdk':
         specifier: 17.5.0
         version: 17.5.0(debug@4.4.3)
+      '@types/better-sqlite3':
+        specifier: ^9.6.0
+        version: 9.6.0
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
+      better-sqlite3:
+        specifier: ^13.2.0
+        version: 13.2.0
       postcss:
         specifier: ^8.5.35
         version: 8.5.35

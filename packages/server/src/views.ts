@@ -3,12 +3,15 @@ import type { Config } from "./config.js";
 import type { AttemptRow, EventRow, WithdrawalRow } from "./store.js";
 import { decimal } from "./withdrawals.js";
 
+/** The part of the configuration a view needs. */
+type Links = Pick<Config, "explorerUrl">;
+
 const parse = (text: string | null): unknown => (text === null ? null : JSON.parse(text));
 
-const explorerTx = (config: Config, hash: string) => `${config.explorerUrl}/tx/${hash}`;
+const explorerTx = (config: Links, hash: string) => `${config.explorerUrl}/tx/${hash}`;
 
 /** A withdrawal as the API returns it. 64-bit ids are strings throughout. */
-export function withdrawalView(row: WithdrawalRow, config: Config) {
+export function withdrawalView(row: WithdrawalRow, config: Links) {
   const plan = parse(row.plan) as { explanation?: string; rule?: string; operation?: unknown; reasons?: unknown } | null;
   const simulation = parse(row.simulation) as Record<string, unknown> | null;
   return {
@@ -58,7 +61,7 @@ export function withdrawalView(row: WithdrawalRow, config: Config) {
   };
 }
 
-export function historyView(attempts: AttemptRow[], events: EventRow[], config: Config) {
+export function historyView(attempts: AttemptRow[], events: EventRow[], config: Links) {
   return {
     attempts: attempts.map((attempt) => ({
       number: attempt.number,
@@ -89,7 +92,7 @@ const PLACES = {
 export type ProofBlock = ReturnType<typeof proofBlock>;
 
 /** One settled withdrawal, stated as a claim with what is needed to check it. */
-export function proofBlock(row: WithdrawalRow, config: Config) {
+export function proofBlock(row: WithdrawalRow, config: Links) {
   const view = withdrawalView(row, config);
   const receipt = view.receipt!;
   const id = receipt.toMuxedId;

@@ -27,7 +27,9 @@
     "@playwright/test": "^1.66.1",
     "@sluice/core": "workspace:*",
     "@stellar/stellar-sdk": "17.5.0",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.19.5",
+    "better-sqlite3": "^13.2.0",
     "postcss": "^8.5.35",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"

@@ -1,0 +1,358 @@
+{
+  "network": "Stellar testnet",
+  "contracts": {
+    "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+    "assetContract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+    "vault": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+    "token": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE"
+  },
+  "proofs": [
+    {
+      "claim": "25 TUSD reached a smart contract address with a customer number, and the ledger recorded customer number 4051, the same number the address contains.",
+      "hash": "62942c7dfbeb8e68ca0606568bf9afc86d8bf2cba20c9b15a44845304fcbc007",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/62942c7dfbeb8e68ca0606568bf9afc86d8bf2cba20c9b15a44845304fcbc007",
+      "destination": {
+        "address": "WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXMAAAAAAAAAAP2P3F4",
+        "class": "muxed-contract",
+        "base": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "id": "4051"
+      },
+      "amount": "25",
+      "asset": {
+        "ref": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "code": "TUSD",
+        "decimals": 7,
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477717,
+      "closedAt": "2026-12-27T22:57:25.000Z",
+      "feeCharged": "0.0108473",
+      "toMuxedId": "4051",
+      "event": {
+        "type": "transfer",
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "amount": "250000000",
+        "toMuxedId": "4051"
+      },
+      "credit": {
+        "state": "credited",
+        "hash": "28a16e973962f461d10579737541fc0fd8c2890be61772adf660a085f3c53c32",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/28a16e973962f461d10579737541fc0fd8c2890be61772adf660a085f3c53c32",
+        "balance": "25"
+      },
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0138419"
+      }
+    },
+    {
+      "claim": "25 PTS reached a standard account.",
+      "hash": "d774df3d8a02bf1f72a1ce7efefaec964a99fe893c2c068c70a32aa72455499e",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d774df3d8a02bf1f72a1ce7efefaec964a99fe893c2c068c70a32aa72455499e",
+      "destination": {
+        "address": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "class": "classic",
+        "base": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "id": null
+      },
+      "amount": "25",
+      "asset": {
+        "ref": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE",
+        "code": "PTS",
+        "decimals": 2,
+        "contract": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477728,
+      "closedAt": "2026-12-27T22:58:20.000Z",
+      "feeCharged": "0.0204484",
+      "toMuxedId": null,
+      "event": {
+        "type": "transfer",
+        "contract": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "amount": "2500"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0249054"
+      }
+    },
+    {
+      "claim": "25 PTS reached a standard account.",
+      "hash": "95c208b24c1aa28cc99cc96e52ffa28d6b2a7f518e4af403f960dafcfc98a3a7",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/95c208b24c1aa28cc99cc96e52ffa28d6b2a7f518e4af403f960dafcfc98a3a7",
+      "destination": {
+        "address": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "class": "classic",
+        "base": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "id": null
+      },
+      "amount": "25",
+      "asset": {
+        "ref": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE",
+        "code": "PTS",
+        "decimals": 2,
+        "contract": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477733,
+      "closedAt": "2026-12-27T22:58:45.000Z",
+      "feeCharged": "0.0005822",
+      "toMuxedId": null,
+      "event": {
+        "type": "transfer",
+        "contract": "CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "amount": "2500"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0020591"
+      }
+    },
+    {
+      "claim": "120.5 TUSD reached a standard account.",
+      "hash": "da602e460b6e18e1de4b4a1db4b0d130d886e3762691057bd1b63f518e32e777",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/da602e460b6e18e1de4b4a1db4b0d130d886e3762691057bd1b63f518e32e777",
+      "destination": {
+        "address": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "class": "classic",
+        "base": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "id": null
+      },
+      "amount": "120.5",
+      "asset": {
+        "ref": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "code": "TUSD",
+        "decimals": 7,
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO"
+      },
+      "route": "classic-payment",
+      "ledger": 6477755,
+      "closedAt": "2026-12-27T23:00:35.000Z",
+      "feeCharged": "0.00001",
+      "toMuxedId": null,
+      "event": {
+        "type": "transfer",
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "amount": "1205000000"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.001"
+      }
+    },
+    {
+      "claim": "75.25 TUSD reached an account address with a customer number, and the ledger recorded customer number 1042, the same number the address contains.",
+      "hash": "67c672ac9e39c834f967c88a6774858b8dfc194d365a7b39cc4754c91eb951fc",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/67c672ac9e39c834f967c88a6774858b8dfc194d365a7b39cc4754c91eb951fc",
+      "destination": {
+        "address": "MCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIAAAAAAAAAAECLJXE",
+        "class": "muxed",
+        "base": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "id": "1042"
+      },
+      "amount": "75.25",
+      "asset": {
+        "ref": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "code": "TUSD",
+        "decimals": 7,
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO"
+      },
+      "route": "classic-payment",
+      "ledger": 6477756,
+      "closedAt": "2026-12-27T23:00:40.000Z",
+      "feeCharged": "0.00001",
+      "toMuxedId": "1042",
+      "event": {
+        "type": "transfer",
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML",
+        "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "amount": "752500000",
+        "toMuxedId": "1042"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.001"
+      }
+    },
+    {
+      "claim": "40 TUSD reached a smart contract address.",
+      "hash": "4d769df3e0f72a33c64f1dcb203dd17e41261001a1075b2ee3c1e1944c25e40a",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4d769df3e0f72a33c64f1dcb203dd17e41261001a1075b2ee3c1e1944c25e40a",
+      "destination": {
+        "address": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "class": "contract",
+        "base": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "id": null
+      },
+      "amount": "40",
+      "asset": {
+        "ref": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "code": "TUSD",
+        "decimals": 7,
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477757,
+      "closedAt": "2026-12-27T23:00:45.000Z",
+      "feeCharged": "0.0006534",
+      "toMuxedId": null,
+      "event": {
+        "type": "transfer",
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "amount": "400000000"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0021328"
+      }
+    },
+    {
+      "claim": "250 TUSD reached a smart contract address with a customer number, and the ledger recorded customer number 4242, the same number the address contains.",
+      "hash": "2f32c5e64c468c064a60d21b95048d5cbeac719a4ddefd7e37b5d2a616b796f4",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2f32c5e64c468c064a60d21b95048d5cbeac719a4ddefd7e37b5d2a616b796f4",
+      "destination": {
+        "address": "WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXMAAAAAAAAAAQSJPBK",
+        "class": "muxed-contract",
+        "base": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "id": "4242"
+      },
+      "amount": "250",
+      "asset": {
+        "ref": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "code": "TUSD",
+        "decimals": 7,
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477759,
+      "closedAt": "2026-12-27T23:00:55.000Z",
+      "feeCharged": "0.0006718",
+      "toMuxedId": "4242",
+      "event": {
+        "type": "transfer",
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "amount": "2500000000",
+        "toMuxedId": "4242"
+      },
+      "credit": {
+        "state": "credited",
+        "hash": "a48e8dc654a4f87042d3bce7f09ed295b0c9eef58dcb402962c8a14f9ea1eba5",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a48e8dc654a4f87042d3bce7f09ed295b0c9eef58dcb402962c8a14f9ea1eba5",
+        "balance": "250"
+      },
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0021533"
+      }
+    },
+    {
+      "claim": "10 TUSD reached a smart contract address with a customer number, and the ledger recorded customer number 0, the same number the address contains.",
+      "hash": "dd855906f48c725fa74d36926b0c14cd1a50b1742c719c673c716141a83e3aba",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/dd855906f48c725fa74d36926b0c14cd1a50b1742c719c673c716141a83e3aba",
+      "destination": {
+        "address": "WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXMAAAAAAAAAAAADLLK",
+        "class": "muxed-contract",
+        "base": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "id": "0"
+      },
+      "amount": "10",
+      "asset": {
+        "ref": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "code": "TUSD",
+        "decimals": 7,
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477761,
+      "closedAt": "2026-12-27T23:01:05.000Z",
+      "feeCharged": "0.0006718",
+      "toMuxedId": "0",
+      "event": {
+        "type": "transfer",
+        "contract": "CBZ3ME5QHGORJSVQ4AJDYM2DHYORAMDLNVMUBHDSXVG2P362ISIGUMKO",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "asset": "TUSD:GB5K67C25G5ZAL2YPK7GXQALQ42ZIJT5QFPKCL2BFC22DDIT3PQ3MH56",
+        "amount": "100000000",
+        "toMuxedId": "0"
+      },
+      "credit": {
+        "state": "credited",
+        "hash": "30021d10391f82dd51465eecaa32de118ce3c03ea8d1d9cfddd433379d879241",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/30021d10391f82dd51465eecaa32de118ce3c03ea8d1d9cfddd433379d879241",
+        "balance": "10"
+      },
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0021533"
+      }
+    },
+    {
+      "claim": "5.0000001 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 18446744073709551615, the same number the address contains.",
+      "hash": "b5ec0be53f3063310b19896560e0c6134528afe15ad5185a0d7586ad1581a680",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b5ec0be53f3063310b19896560e0c6134528afe15ad5185a0d7586ad1581a680",
+      "destination": {
+        "address": "WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXN77777777777743RG",
+        "class": "muxed-contract",
+        "base": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "id": "18446744073709551615"
+      },
+      "amount": "5.0000001",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6477763,
+      "closedAt": "2026-12-27T23:01:15.000Z",
+      "feeCharged": "0.0107722",
+      "toMuxedId": "18446744073709551615",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT",
+        "asset": "native",
+        "amount": "50000001",
+        "toMuxedId": "18446744073709551615"
+      },
+      "credit": {
+        "state": "credited",
+        "hash": "fd6977bd6749c66819692d47dfd09bca536b8b41cd8c2ada52fdbff83d5a2cba",
+        "explorerUrl": "https://stellar.expert/explorer/testnet/tx/fd6977bd6749c66819692d47dfd09bca536b8b41cd8c2ada52fdbff83d5a2cba",
+        "balance": "5.0000001"
+      },
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0137703"
+      }
+    }
+  ]
+}
