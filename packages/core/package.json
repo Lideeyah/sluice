@@ -1,0 +1,41 @@
+{
+  "name": "@sluice/core",
+  "version": "0.1.0",
+  "description": "Routes a Stellar withdrawal to the operation its destination needs, and proves the identifier arrived.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./routing": {
+      "types": "./dist/routing.d.ts",
+      "default": "./dist/routing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "pack-tarball": "pnpm pack --out dist-pack/sluice-core.tgz",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "fast-check": "^5.0.1",
+    "vitest": "^5.1.2"
+  }
+}

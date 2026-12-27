@@ -5,7 +5,9 @@
   "description": "The withdrawal path to Stellar muxed contract addresses.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "start": "node scripts/start.mjs",
@@ -19,5 +21,13 @@
     "matrix": "tsx scripts/settle-matrix.ts",
     "evidence": "tsx scripts/evidence.ts",
     "verify": "tsx scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "postcss": "^8.5.35",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
