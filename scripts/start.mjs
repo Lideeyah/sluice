@@ -1,11 +1,21 @@
-// `pnpm start`: build, create a test account key if there is none, and run.
+// `pnpm start`: install if needed, build, create a test account key if there is
+// none, and run.
 import { spawn, spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ensureEnvFile } from "./env.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const env = resolve(root, ".env");
+
+// Recent versions of pnpm do this before running a script. Older ones do not,
+// and it is skipped when one script starts another.
+if (!existsSync(resolve(root, "node_modules/.modules.yaml"))) {
+  console.log("Installing...");
+  const installed = spawnSync("pnpm", ["install", "--frozen-lockfile"], { cwd: root, stdio: "inherit" });
+  if (installed.status !== 0) process.exit(installed.status ?? 1);
+}
+const { ensureEnvFile } = await import("./env.mjs");
 
 if (!process.env.SLUICE_OPERATOR_SECRET && ensureEnvFile(env)) console.log("Created .env with a new test account key.");
 

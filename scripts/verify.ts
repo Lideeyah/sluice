@@ -325,7 +325,8 @@ async function completeness(): Promise<void> {
     const clone = join(directory, "sluice");
     execFileSync("git", ["clone", "--quiet", ROOT, clone]);
     const port = await freePort();
-    const { SLUICE_OPERATOR_SECRET: _, SLUICE_DATABASE: __, ...env } = process.env;
+    // What a new shell would have: none of this project's settings, nor those pnpm passes to scripts.
+    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(SLUICE_|p?npm_|INIT_CWD$|NODE_ENV$)/i.test(name)));
     const child = spawn("pnpm", ["start"], {
       cwd: clone,
       env: { ...env, SLUICE_PORT: String(port) },
