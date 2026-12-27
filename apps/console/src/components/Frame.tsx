@@ -93,8 +93,8 @@ export function Frame() {
             <button type="button" className="button button--small" disabled={adding || overview?.setup.status !== "ready"} onClick={() => void addFunds()}>
               {adding ? "Adding funds" : "Add funds"}
             </button>
-            <button type="button" className="button button--small" aria-pressed={dark} onClick={toggleTheme}>
-              Dark
+            <button type="button" className="button button--small" onClick={toggleTheme}>
+              {dark ? "Light" : "Dark"}
             </button>
           </div>
           <p className="t-label" role="status">

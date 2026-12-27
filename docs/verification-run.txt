@@ -1,5 +1,5 @@
-Sluice verification, 2026-12-27T23:12:54.421Z
-Commit 226fbed, Node v24.13.0, Stellar testnet
+Sluice verification, 2026-12-27T23:17:27.654Z
+Commit b083336, Node v24.13.0, Stellar testnet
 PASS  0  Types and unit tests pass (4.4s)
 
 Routing correctness
@@ -10,31 +10,31 @@ PASS  4  A classic operation is never built for a contract destination (0.0s)
           8 transactions decoded from their encoded bytes
 
 Live ledger
-PASS  5  A transfer to a muxed contract address settles on testnet (16.6s)
-          f8fbecfbe212ade1f2279c4917665801b34b8c208109e3719faf8724803fe6ec
+PASS  5  A transfer to a muxed contract address settles on testnet (15.2s)
+          1f1643a0cfe0413457a3b88adba84d2f0dfad594f4b077801ef6805cd7060132
 PASS  6  The recorded to_muxed_id is the id in the address (0.5s)
-          to_muxed_id 9223453489575073238 in ledger 6477912
-PASS  7  The vault credits that customer and no other (1.1s)
-PASS  8  A transfer settles for each of the four address classes (28.4s)
-          muxed-contract  f8fbecfbe212ade1f2279c4917665801b34b8c208109e3719faf8724803fe6ec
-          classic         db4328fd40acab5e4b740846845551c38963e3c05005ba2ca10e628039c5dccd
-          muxed           72fc9c09c2453214ab286b565d2b4391496961e150a99089d0370e8f0df50662
-          contract        4913c07678bd5dc9947fe8e7c5e333eca91c296f5e62d5e938a08a43b3533dc4
-PASS  9  Repeating a release never submits twice (21.0s)
+          to_muxed_id 9223492293549294272 in ledger 6477966
+PASS  7  The vault credits that customer and no other (1.2s)
+PASS  8  A transfer settles for each of the four address classes (29.1s)
+          muxed-contract  1f1643a0cfe0413457a3b88adba84d2f0dfad594f4b077801ef6805cd7060132
+          classic         fd4814aed88f42169490fb9866305999c712f6cb76a55a0c095662488efd2b9f
+          muxed           e85db7db18882a02bb7296ef3fe8be8996aa50ab91ffb2c06a65939c3bce6015
+          contract        a67b3eca96cfaa1a40e94bdcfe204a2d946e10a37418bafab32c324760b8a63b
+PASS  9  Repeating a release never submits twice (19.5s)
           6 release requests, 1 transaction from the paying account
 
 Interface
-PASS 13  The seven-step walk completes in the console on an empty database (38.4s)
+PASS 13  The seven-step walk completes in the console on an empty database (37.7s)
           2 clicks from first screen to receipt, nothing typed
-          30d8e12edf5eaa12b74d886613a08478907fc8e0bdb64422dbb114f3c12c9cab
+          ae0e69f5e482a663081e30f16ad1630bff532502531169d8f5ed98e4c6c1b124
 PASS 14  The route card answers a muxed contract address within 500ms (0.6s)
           6ms
-PASS 15  The receipt appears only once the ledger's record has arrived (15.9s)
-PASS 16  The main flow uses no protocol terms (1.7s)
+PASS 15  The receipt appears only once the ledger's record has arrived (11.8s)
+PASS 16  The main flow uses no protocol terms (1.2s)
           13 screens read
-PASS 17  No serious or critical accessibility problems on any route (28.0s)
+PASS 17  No serious or critical accessibility problems on any route (29.1s)
           13 screens, and 19 controls reached by keyboard
-PASS 18  Every route is captured in light and dark at 1280x800 (22.5s)
+PASS 18  Every route is captured in light and dark at 1280x800 (22.4s)
 
 Design conformance
 PASS 19  Every colour, type size, radius and spacing value is a design token (0.0s)
@@ -42,26 +42,15 @@ PASS 19  Every colour, type size, radius and spacing value is a design token (0.
 PASS 20  Reduced motion keeps the fades and drops every movement (0.4s)
 
 Adoption
-PASS 21  The documented install line and example work, and the old path does not (20.0s)
-          ca448fb05fd9fc42d4a0b7574e6396a3436ebd29de3c72f00492a36f6181ee2c
+PASS 21  The documented install line and example work, and the old path does not (19.7s)
+          9a4c01206c7d2ca4bc238d4693482daf96c4dc360aeb1d52508c87429beedad7
 
 Completeness
-PASS 10  Every hash in the documents and the evidence is on the live network (7.6s)
+PASS 10  Every hash in the documents and the evidence is on the live network (8.3s)
           18 hashes found on Horizon, 9 proofs matched to their events
 PASS 11  Nothing in the repository is unfinished or made up (0.1s)
           96 files read
-FAIL 12  A clean clone installs, builds and starts with one command
-          pnpm start stopped with code 1:
-          $ node scripts/start.mjs
-          node:internal/modules/package_json_reader:316
-            throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
-                  ^
-          
-          Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@stellar/stellar-sdk' imported from /private/var/folders/zv/j5jj1h8d6w15bpct91b0mgdm0000gn/T/sluice-clone-6lHO44/sluice/scripts/env.mjs
-              at Object.getPackageJSONURL (node:internal/modules/package_json_reader:316:9)
-              at packageResolve (node:internal/modules/esm/resolve:768:81)
-              at moduleResolve (node:internal/modules/esm/resolve:858:18)
-              at defaultResolve (node:internal/modules/esm/resolve:990:11)
-              at #cachedDefaultResolve (node:internal/modules/esm/loader:718:20)
+PASS 12  A clean clone installs, builds and starts with one command (39.4s)
+          pnpm start, then a funded account and vault CBD5N7HI5HF4FDOSWRGZ6I7HHA2XINJFJFIDMB5GLVEH5VABUMZXGH53
 
-1 failed.
+All checks passed.

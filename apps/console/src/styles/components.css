@@ -510,7 +510,7 @@ code {
 }
 .facts > div {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   gap: var(--s-12);
   align-items: baseline;
 }

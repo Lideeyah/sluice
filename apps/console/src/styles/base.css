@@ -92,7 +92,8 @@ a:hover {
 /* Ledger data is shown character for character. */
 .t-data,
 .t-data-lg,
-code {
+code,
+pre {
   font-variant-ligatures: none;
 }
 .muted {

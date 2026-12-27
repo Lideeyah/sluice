@@ -26,6 +26,15 @@ Every name below was read off the installed 17.5.0 package and then exercised ag
 
 `Operation.payment` throws "destination is invalid" for `C…` and `W…`. That is the failure institutions hit today.
 
+## Deployed on testnet
+
+| Contract | Id |
+|---|---|
+| Vault | `CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT` |
+| Custom token (PTS) | `CAOHBEVVQXKTZCWFKGLVGSB7ZGIASMHSLJUEHPTNVSNWCRYX4SH3IHQE` |
+
+These belong to the installation that made the evidence. Any other installation deploys its own.
+
 ## Protocol facts that shaped the design
 
 - **`mint` does not accept a `W…` address.** The brief describes `W…` as valid for a mint by the issuer. On testnet the `mint` function rejects it. An issuer mints to one by calling `transfer`, and the ledger reports that as a `mint` event. The event reader accepts both kinds.
@@ -82,3 +91,9 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 
 - Reading account existence by planning a payment from the account to itself. It worked, but a direct ledger lookup says what it means.
 - Colouring the select arrows with CSS gradients. The design system has no gradients, so they are drawn icons.
+- Leaving installation to pnpm, which installs before running a script. It does not when one script starts another, and older versions never do, so `pnpm start` now checks for itself. The clean clone check found this.
+- Assuming a dry run could be captured alone as evidence. It has no public record, so it only appears beside a settled transfer.
+
+## What the verification checks beyond the brief
+
+Checks 0, 20 and 21 were added: types and unit tests, reduced motion, and installing the library in an empty project to run the documented example. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.

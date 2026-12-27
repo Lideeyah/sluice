@@ -67,7 +67,7 @@ Then install the file it writes, `packages/core/dist-pack/sluice-core.tgz`, in t
 
 **Memos.** A withdrawal form that insists on a memo will block every `W…` withdrawal, because the network rejects a memo on a contract transfer. Ask for a memo only when `classify` returns `classic`. The number in a `W…` or `M…` address replaces it.
 
-**Fees.** A classic payment costs a fixed 0.00001 XLM when the network is quiet. A contract transfer costs more, and more again the first time a contract receives an asset. The transfers recorded in this repository cost between about 0.0005 and 0.011 XLM. `simulate` returns the ceiling before anything is signed.
+**Fees.** A classic payment costs a fixed 0.00001 XLM when the network is quiet. A contract transfer costs more, and more again the first time a contract receives an asset. The transfers recorded in this repository cost between about 0.0006 and 0.02 XLM. `simulate` returns the ceiling before anything is signed.
 
 **Reconciliation.** Horizon's payment list is not the place to confirm a contract transfer. `confirm` reads the transfer event from the ledger and checks the contract, the recipient, the amount and the id. Store `receipt.hash`, `receipt.ledger` and `receipt.toMuxedId`.
 
