@@ -512,6 +512,41 @@ async function interfaceChecks(browser: Browser, fresh: RunningService): Promise
     await page.unroute(/\/api\/withdrawals\/wd_[0-9a-f]+$/);
   });
 
+  await check(22, "A slow, older reading never replaces a newer one", async () => {
+    await page.goto(base);
+    await button(page, "muxed contract").click();
+    await button(page, "Do a dry run").click();
+    await page.getByTestId("dry-run").waitFor({ timeout: 45_000 });
+    const rail = page.locator("header.rail");
+    // Hold one reading taken before the payment, and deliver it after.
+    let deliver: (() => void) | undefined;
+    let caught: (() => void) | undefined;
+    const taken = new Promise<void>((resolve) => (caught = resolve));
+    const landed = new Promise<void>((resolve) => {
+      void page.route("**/api/operators/current", async (route) => {
+        if (deliver) return route.continue();
+        const response = await route.fetch();
+        const body = (await response.json()) as Json;
+        body.assets[0].balance = "11111";
+        await new Promise<void>((release) => {
+          deliver = release;
+          caught!();
+        });
+        await route.fulfill({ response, json: body });
+        resolve();
+      });
+    });
+    await taken;
+    await button(page, /^Send 25 TUSD/).click();
+    await page.getByRole("dialog").waitFor({ timeout: 90_000 });
+    await sleep(3_000);
+    deliver!();
+    await landed;
+    await sleep(500);
+    assert(!(await rail.innerText()).includes("11,111"), "An old balance came back");
+    await page.unroute("**/api/operators/current");
+  });
+
   await check(16, "The main flow uses no protocol terms", async () => {
     await page.goto(base);
     await button(page, "muxed contract").click();

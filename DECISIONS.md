@@ -96,4 +96,4 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 
 ## What the verification checks beyond the brief
 
-Checks 0, 20 and 21 were added: types and unit tests, reduced motion, and installing the library in an empty project to run the documented example. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.
+Checks 0, 20, 21 and 22 were added: types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.

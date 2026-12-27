@@ -66,7 +66,7 @@ function read(address: string): Reading {
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function Compose() {
-  const { overview, problem: unreachable, refresh } = useOverview();
+  const { overview, problem: unreachable, refresh, noteSettled } = useOverview();
   const [form, setForm] = useState<Form>(EMPTY);
   const [withdrawal, setWithdrawal] = useState<Withdrawal>();
   const [failure, setFailure] = useState<ApiProblem>();
@@ -220,8 +220,9 @@ export function Compose() {
   useEffect(() => {
     if (!settledHash) return;
     setReceiptOpen(true);
+    noteSettled();
     void refresh();
-  }, [settledHash, refresh]);
+  }, [settledHash, refresh, noteSettled]);
 
   const useSample = (address: string) => {
     const next: Form = { ...EMPTY, destination: address, asset: firstAsset ?? "", amount: form.amount || SAMPLE_AMOUNT };
