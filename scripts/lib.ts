@@ -72,9 +72,10 @@ export async function recorded(hash: string): Promise<LedgerFact> {
 /** Whether a transaction is on the network now, and succeeded. */
 export async function onHorizon(hash: string): Promise<boolean> {
   for (let attempt = 0; attempt < 5; attempt++) {
-    const response = await fetch(`${HORIZON}/transactions/${hash}`);
-    if (response.ok) return ((await response.json()) as { successful: boolean }).successful;
-    if (response.status === 404 && attempt >= 2) return false;
+    // A dropped connection is worth another try, like any other missing answer.
+    const response = await fetch(`${HORIZON}/transactions/${hash}`).catch(() => undefined);
+    if (response?.ok) return ((await response.json()) as { successful: boolean }).successful;
+    if (response?.status === 404 && attempt >= 2) return false;
     await sleep(1_500);
   }
   // No answer is not the same as "not found".
