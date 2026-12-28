@@ -86,6 +86,8 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 - **The two-click first run** is one press that fills the form and does the dry run, and one that sends.
 - **The evidence page keeps simulated figures inside a settled entry.** The brief asks for simulated items to be marked, and also for nothing without a link to appear. A dry run has no link of its own, so it is shown, marked, beside the transfer that followed it.
 - **Hidden technical detail is not on the page until opened.** This keeps the main flow free of it for screen readers too.
+- **The interface typeface is Schibsted Grotesk.** The design first named Switzer. Switzer's licence, the ITF Free Font License, does not allow the font files to be given to others, and names repositories and public servers. This repository is public, so the files were removed from it and from its history. Schibsted Grotesk is under the SIL Open Font License 1.1, which allows this, and has the three weights the design uses.
+- **The mark is one file, `apps/console/src/mark.svg`.** The rail, the evidence pages and the browser icon all use it unchanged, so there is no second drawing to fall out of step.
 
 ## Tried and dropped
 
@@ -96,4 +98,4 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 
 ## What the verification checks beyond the brief
 
-Checks 0, 20, 21 and 22 were added: types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.
+Checks 0, 20, 21, 22 and 23 were added: font licences and the mark, types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.

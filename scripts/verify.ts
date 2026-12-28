@@ -664,6 +664,42 @@ async function design(browser: Browser, fresh: RunningService): Promise<void> {
     return `${result.checked} values checked in the compiled CSS`;
   });
 
+  await check(23, "Only open fonts are shipped, and one mark is used everywhere", async () => {
+    const shipped = git("ls-files", "--cached", "--others", "--exclude-standard").split("\n").filter((file) => /\.(woff2?|ttf|otf)$/.test(file));
+    const licences: Record<string, string> = { "schibsted-grotesk": "SCHIBSTED-GROTESK-LICENSE.txt", "jetbrains-mono": "JetBrainsMono-LICENSE.txt" };
+    for (const file of shipped) {
+      const family = Object.keys(licences).find((name) => file.startsWith(`apps/console/public/fonts/${name}-`));
+      assert(family, `${file} has no licence on record`);
+      const text = readFileSync(join(ROOT, "apps/console/public/fonts", licences[family]!), "utf8");
+      assert(/SIL Open Font License, Version 1\.1/i.test(text), `${licences[family]} is not the Open Font License`);
+    }
+    const drawing = (svg: string) =>
+      [...svg.matchAll(/<path d="([^"]+)"(?: stroke-width="([^"]+)")? fill="([^"]+)" stroke="([^"]+)"/g)].map((path) => path.slice(1).join("|")).join("\n");
+    const mark = drawing(readFileSync(join(ROOT, "apps/console/src/mark.svg"), "utf8"));
+    same(mark.split("\n").length, 6, "strokes and leaves in the mark");
+
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const places: [string, string][] = [
+      ["rail", `${fresh.client.url}/`],
+      ["evidence page", `${fresh.client.url}/evidence`],
+      ["static evidence", `file://${join(ROOT, "evidence/index.html")}`],
+    ];
+    for (const [where, url] of places) {
+      await page.goto(url);
+      await page.locator(".mark svg").first().waitFor();
+      const used = await page.locator(".mark").evaluateAll((marks) => marks.map((element) => element.innerHTML));
+      same(used.length, where === "evidence page" ? 2 : 1, `marks on the ${where}`);
+      for (const svg of used) same(drawing(svg), mark, `mark on the ${where}`);
+      assert(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('600 32px "Schibsted Grotesk"'))), `The typeface did not load on the ${where}`);
+    }
+    await page.goto(fresh.client.url);
+    const icon = await page.evaluate(async () => (await fetch(document.querySelector<HTMLLinkElement>('link[rel="icon"]')!.href)).text());
+    same(drawing(icon.replaceAll("'", '"')), mark, "browser icon");
+    await context.close();
+    return `${shipped.length} font files, all under the SIL Open Font License 1.1`;
+  });
+
   await check(20, "Reduced motion keeps the fades and drops every movement", async () => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
