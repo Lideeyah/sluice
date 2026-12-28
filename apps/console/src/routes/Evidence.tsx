@@ -8,13 +8,17 @@ import { grouped, when } from "../words.js";
 
 export function Evidence() {
   const [proofs, setProofs] = useState<Proof[]>();
+  const [outside, setOutside] = useState<Proof[]>([]);
   const [problem, setProblem] = useState<ApiProblem>();
 
   useEffect(() => {
     const load = () =>
       api.evidence().then(
         (found) => {
-          setProofs(found);
+          const ours = Object.values(found.contracts);
+          const isOutside = ({ destination }: Proof) => destination.class.endsWith("contract") && !ours.includes(destination.base);
+          setOutside(found.proofs.filter(isOutside));
+          setProofs(found.proofs.filter((proof) => !isOutside(proof)));
           setProblem(undefined);
         },
         (error: unknown) => setProblem(problemFrom(error)),
@@ -43,7 +47,16 @@ export function Evidence() {
           <p className="muted">Reading confirmed transfers.</p>
         </section>
       )}
-      {proofs?.length === 0 && <p className="muted">Nothing has been confirmed yet. Send a withdrawal and it will appear here.</p>}
+      {proofs?.length === 0 && outside.length === 0 && <p className="muted">Nothing has been confirmed yet. Send a withdrawal and it will appear here.</p>}
+      {outside.length > 0 && (
+        <>
+          <h2 className="t-title">Paid into contracts this installation did not deploy</h2>
+          {outside.map((proof, index) => (
+            <ProofBlock key={proof.hash} proof={proof} index={Math.min(index, 8) + 2} />
+          ))}
+          {proofs && proofs.length > 0 && <h2 className="t-title">Paid to this installation&apos;s own contracts, and to accounts</h2>}
+        </>
+      )}
       {proofs?.map((proof, index) => (
         <ProofBlock key={proof.hash} proof={proof} index={Math.min(index, 8) + 2} />
       ))}

@@ -162,7 +162,7 @@ export const api = {
     const query = new URLSearchParams(Object.entries(filter).filter(([, value]) => value !== ""));
     return request<{ withdrawals: Withdrawal[] }>("GET", `/api/withdrawals?${query}`).then((reply) => reply.withdrawals);
   },
-  evidence: () => request<{ proofs: Proof[] }>("GET", "/api/evidence").then((reply) => reply.proofs),
+  evidence: () => request<{ proofs: Proof[]; contracts: Record<string, string> }>("GET", "/api/evidence"),
 };
 
 export function problemFrom(error: unknown): ApiProblem {
