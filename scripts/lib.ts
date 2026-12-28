@@ -5,7 +5,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Keypair } from "@stellar/stellar-sdk";
+import { Address, Keypair, rpc, scValToNative, xdr } from "@stellar/stellar-sdk";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url)).replace(/\/$/, "");
 export const HORIZON = "https://horizon-testnet.stellar.org";
@@ -41,6 +41,71 @@ export function freePort(): Promise<number> {
 
 // Replies are asserted on field by field.
 export type Json = any;
+
+export interface LedgerFact {
+  ledger: number;
+  to: string;
+  amount: bigint;
+  id: bigint | undefined;
+}
+
+/**
+ * What the ledger recorded, read with nothing of Sluice's: from the transfer
+ * event itself, or from Horizon once the RPC server has let the event go, which
+ * it does after about a week.
+ */
+export async function recorded(hash: string): Promise<LedgerFact> {
+  const tx = await new rpc.Server(RPC).getTransaction(hash);
+  if (tx.status === rpc.Api.GetTransactionStatus.NOT_FOUND) return recordedByHorizon(hash);
+  if (tx.status !== rpc.Api.GetTransactionStatus.SUCCESS) throw new Error(`${hash} is ${tx.status}`);
+  for (const event of tx.events.contractEventsXdr.flat()) {
+    const [kind, , to] = event.body.value.topics.map((topic) => scValToNative(topic) as unknown);
+    if (kind !== "transfer") continue;
+    const data = scValToNative(event.body.value.data) as bigint | { amount: bigint; to_muxed_id: bigint };
+    return typeof data === "bigint"
+      ? { ledger: tx.ledger, to: String(to), amount: data, id: undefined }
+      : { ledger: tx.ledger, to: String(to), amount: data.amount, id: data.to_muxed_id };
+  }
+  throw new Error(`${hash} has no transfer event`);
+}
+
+async function horizon(path: string): Promise<Json> {
+  return until(`Horizon to answer ${path}`, async () => {
+    const response = await fetch(`${HORIZON}${path}`);
+    return response.ok && ((await response.json()) as Json);
+  }, 20_000);
+}
+
+/** The same facts from Horizon, which keeps them for as long as the network lasts. */
+export async function recordedByHorizon(hash: string): Promise<LedgerFact> {
+  const [{ ledger }, operations] = await Promise.all([horizon(`/transactions/${hash}`), horizon(`/transactions/${hash}/operations`)]);
+  const operation = operations._embedded.records[0];
+  const change = operation.type === "payment" ? operation : operation.asset_balance_changes?.find((entry: Json) => entry.type === "transfer");
+  if (!change) {
+    // A custom token's transfer changes no asset balance, so Horizon does not
+    // describe it. What was signed, and succeeded, is the best record left.
+    const [, to, amount] = (await signedTransfer(hash)).map((value) => scValToNative(value) as unknown);
+    return { ledger, to: String(to), amount: amount as bigint, id: undefined };
+  }
+  const id = operation.type === "payment" ? change.to_muxed_id : change.destination_muxed_id;
+  return { ledger, to: change.to, amount: BigInt(change.amount.replace(".", "")), id: id === undefined ? undefined : BigInt(id) };
+}
+
+async function signedTransfer(hash: string): Promise<xdr.ScVal[]> {
+  const { envelope_xdr, successful } = await horizon(`/transactions/${hash}`);
+  if (!successful) throw new Error(`${hash} did not succeed`);
+  const envelope = xdr.TransactionEnvelope.fromXDR(envelope_xdr, "base64");
+  const body = envelope.type === "envelopeTypeTx" ? envelope.v1.tx.operations[0]?.body : undefined;
+  if (body?.type !== "invokeHostFunction" || body.invokeHostFunctionOp.hostFunction.type !== "hostFunctionTypeInvokeContract") {
+    throw new Error(`${hash} is not a contract transfer`);
+  }
+  return [...body.invokeHostFunctionOp.hostFunction.invokeContract.args];
+}
+
+/** The recipient exactly as it was signed, `W…` included, from the transaction's own bytes. */
+export async function signedRecipient(hash: string): Promise<string> {
+  return Address.fromScVal((await signedTransfer(hash))[1]!).toString();
+}
 
 /** Talks to a running service the way any client would. */
 export class Client {

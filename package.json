@@ -19,6 +19,7 @@
     "test:contracts": "cargo test --manifest-path contracts/Cargo.toml",
     "contracts:build": "node scripts/build-contracts.mjs",
     "matrix": "tsx scripts/settle-matrix.ts",
+    "interop": "tsx scripts/interop.ts",
     "evidence": "tsx scripts/evidence.ts",
     "verify": "tsx scripts/verify.ts"
   },

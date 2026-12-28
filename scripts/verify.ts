@@ -20,9 +20,10 @@ import {
   type AssetSnapshot,
   type PlanInput,
 } from "@sluice/core";
-import { Account, Address, Asset, Keypair, Networks, rpc, scValToNative, StrKey, xdr } from "@stellar/stellar-sdk";
+import { Account, Address, Asset, Keypair, Networks, rpc, StrKey, xdr } from "@stellar/stellar-sdk";
 import { checkDesign } from "./design.ts";
-import { Client, freePort, HORIZON, ROOT, RPC, sleep, startService, stopProcess, until, type Json, type RunningService } from "./lib.ts";
+import { Client, freePort, HORIZON, recorded, recordedByHorizon, ROOT, RPC, signedRecipient, sleep, startService, stopProcess, until, type Json, type RunningService } from "./lib.ts";
+import { ENOUGH, OUTSIDE } from "./outside.ts";
 
 const NETWORK = Networks.TESTNET;
 const ledger = new rpc.Server(RPC);
@@ -162,21 +163,6 @@ async function routing(): Promise<void> {
 
 // ---------------------------------------------------------------------------
 
-/** What the ledger recorded, read with nothing of Sluice's. */
-async function recorded(hash: string): Promise<{ ledger: number; to: string; amount: bigint; id: bigint | undefined }> {
-  const tx = await ledger.getTransaction(hash);
-  assert(tx.status === rpc.Api.GetTransactionStatus.SUCCESS, `${hash} is ${tx.status}`);
-  for (const event of tx.events.contractEventsXdr.flat()) {
-    const [kind, , to] = event.body.value.topics.map((topic) => scValToNative(topic) as unknown);
-    if (kind !== "transfer") continue;
-    const data = scValToNative(event.body.value.data) as bigint | { amount: bigint; to_muxed_id: bigint };
-    return typeof data === "bigint"
-      ? { ledger: tx.ledger, to: String(to), amount: data, id: undefined }
-      : { ledger: tx.ledger, to: String(to), amount: data.amount, id: data.to_muxed_id };
-  }
-  throw new Error(`${hash} has no transfer event`);
-}
-
 async function onHorizon(hash: string): Promise<boolean> {
   for (let attempt = 0; attempt < 5; attempt++) {
     const response = await fetch(`${HORIZON}/transactions/${hash}`);
@@ -294,6 +280,46 @@ async function completeness(): Promise<void> {
       same(fact.id?.toString() ?? null, proof.toMuxedId, `recorded id for ${proof.hash}`);
     }
     return `${hashes.size} hashes found on Horizon, ${evidence.proofs.length} proofs matched to their events`;
+  });
+
+  await check(24, "Contracts Sluice did not deploy were paid, and each number matches its address", async () => {
+    const evidence = JSON.parse(readFileSync(join(ROOT, "evidence/evidence.json"), "utf8")) as { contracts: Json; outside: Json[] };
+    const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+    const page = readFileSync(join(ROOT, "evidence/index.html"), "utf8");
+    const own = Object.values(evidence.contracts);
+    const paid = new Set<string>();
+    const numbers = new Set<bigint>();
+    let events = 0;
+    for (const { hash, destination, ...proof } of evidence.outside) {
+      // The address as it was signed, and split by the SDK alone.
+      const address = await signedRecipient(hash);
+      same(address, destination.address, "address in the signed transaction");
+      const raw = Buffer.from(StrKey.decodeMuxedContract(address));
+      const contract = StrKey.encodeContract(raw.subarray(0, 32));
+      const number = raw.readBigUInt64BE(32);
+      assert(OUTSIDE.includes(contract) && !own.includes(contract), `${contract} is not one of the outside contracts`);
+
+      const facts = [await recordedByHorizon(hash)];
+      if ((await ledger.getTransaction(hash)).status === rpc.Api.GetTransactionStatus.SUCCESS) {
+        facts.push(await recorded(hash));
+        events++;
+      }
+      for (const fact of facts) {
+        same(fact.id, number, `number recorded for ${hash}`);
+        same(fact.to, contract, "contract paid");
+        same(fact.ledger, proof.ledger, "ledger");
+        assert(fact.amount > 0n && fact.amount < 10_000_000n, "The amount is not under one XLM");
+        same(fact.amount, BigInt(Math.round(Number(proof.amount) * 1e7)), "amount");
+      }
+      for (const [where, text] of [["README.md", readme], ["evidence/index.html", page]] as const) {
+        for (const value of [hash, contract, address, String(number), String(proof.ledger)]) assert(text.includes(value), `${value} is missing from ${where}`);
+      }
+      paid.add(contract);
+      numbers.add(number);
+    }
+    assert(paid.size >= ENOUGH, `Only ${paid.size} contracts were paid`);
+    same(numbers.size, evidence.outside.length, "distinct customer numbers");
+    return `${paid.size} contracts, ${numbers.size} numbers matched on Horizon and ${events} in the contract events`;
   });
 
   await check(11, "Nothing in the repository is unfinished or made up", () => {
