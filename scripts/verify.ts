@@ -23,6 +23,7 @@ import {
 import { Account, Address, Asset, Keypair, Networks, rpc, StrKey, xdr } from "@stellar/stellar-sdk";
 import { checkDesign } from "./design.ts";
 import { Client, freePort, onHorizon, recorded, recordedByHorizon, ROOT, RPC, signedRecipient, sleep, startService, stopProcess, until, type Json, type RunningService } from "./lib.ts";
+import { nodeVersionProblem } from "./node-version.mjs";
 import { ENOUGH, OUTSIDE } from "./outside.ts";
 
 const NETWORK = Networks.TESTNET;
@@ -330,6 +331,24 @@ async function completeness(): Promise<void> {
       });
     }
     return `${files.length} files read`;
+  });
+
+  await check(26, "An unsupported version of Node is told which one to install", () => {
+    const { engines } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { engines: { node: string } };
+    const refused = ["22.21.0", "23.5.0", "25.1.0"];
+    const accepted = ["22.22.0", "24.24.0", "26.0.0"];
+    for (const version of accepted) same(nodeVersionProblem(`v${version}`, engines.node), null, `message for ${version}`);
+    for (const version of refused) {
+      const message = nodeVersionProblem(`v${version}`, engines.node);
+      assert(message !== null, `${version} was accepted`);
+      assert(message.includes(`Node ${version}`), `${version} was not named: ${message}`);
+      assert(!/[\^|<>=~]/.test(message), `The message contains version syntax: ${message}`);
+      const suggested = [...message.matchAll(/Install Node (\d+)/g)].map((match) => Number(match[1]));
+      same(suggested.length, 1, `versions suggested for ${version}`);
+      same(suggested[0]! % 2, 0, "remainder of the suggested version");
+      same(nodeVersionProblem(`v${suggested[0]}.0.0`, engines.node), null, "message for the suggested version");
+    }
+    return nodeVersionProblem(`v${refused[1]}`, engines.node)!;
   });
 
   await check(12, "A clean clone installs, builds and starts with one command", async () => {
