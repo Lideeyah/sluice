@@ -1097,6 +1097,234 @@ code {
 </svg></div>
       <h1 class="t-display">Withdrawals the public ledger confirms</h1>
       <p>Each entry is a transfer Sluice sent on Stellar's public test network. Every link opens an explorer run by someone else, where the amount, the destination and the customer number can be checked without trusting this page.</p>
+      <h2 class="t-title" id="outside">Paid into contracts Sluice did not deploy</h2>
+      <p>These 7 destinations belong to contracts that other accounts put on the test network. Sluice did not deploy them and has no control over them. Each was paid through an address with its own customer number, and the ledger recorded that number.</p>
+
+    <article class="proof">
+      <p>0.1 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 4300846447439390979, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYQO5PVUHJ2IBJANMO4">WBZAE6K6…JANMO4</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">4300846447439390979</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/abc6b111425d538939b80708718d4db5476647672ed6f90940b981d94559afc3">abc6b111425d538939b80708718d4db5476647672ed6f90940b981d94559afc3</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK">CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYQO5PVUHJ2IBJANMO4</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">4300846447439390979</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.1 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485303</span> <span class="muted">2026-12-28T09:29:36.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 4300846447439390979</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;1000000&quot;,
+  &quot;toMuxedId&quot;: &quot;4300846447439390979&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0183105 XLM.</p></div>
+    </article>
+
+    <article class="proof">
+      <p>0.2 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 1321134892303052815, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62ESVTUXVIGHQB4JLM">WCA634SM…QB4JLM</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">1321134892303052815</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/c5b0e66af6d678769be3a2f32aa321b3b728c7d0692c07171ce3ee33ab0fb053">c5b0e66af6d678769be3a2f32aa321b3b728c7d0692c07171ce3ee33ab0fb053</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ">CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62ESVTUXVIGHQB4JLM</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">1321134892303052815</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.2 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485305</span> <span class="muted">2026-12-28T09:29:46.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 1321134892303052815</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;2000000&quot;,
+  &quot;toMuxedId&quot;: &quot;1321134892303052815&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0033663 XLM.</p></div>
+    </article>
+
+    <article class="proof">
+      <p>0.3 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 2397130421226291608, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QIIKEKFVOK6OBTBMIW">WCYLKXZT…BTBMIW</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">2397130421226291608</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/a1e5b7026ffda5976c3e2ef56ac8eb016e9c1231599b9f4b0483b594dda8e1fc">a1e5b7026ffda5976c3e2ef56ac8eb016e9c1231599b9f4b0483b594dda8e1fc</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6">CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QIIKEKFVOK6OBTBMIW</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">2397130421226291608</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.3 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485307</span> <span class="muted">2026-12-28T09:29:56.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 2397130421226291608</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;3000000&quot;,
+  &quot;toMuxedId&quot;: &quot;2397130421226291608&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0038147 XLM.</p></div>
+    </article>
+
+    <article class="proof">
+      <p>0.4 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 2292405030557079552, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OEH6QII5MPLCYABNKW">WANNB2BT…YABNKW</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">2292405030557079552</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/bc7bc5ae7c752a48d73144fb3fd9a7881b46801f594eda9c1b0d5d50cf2aaf50">bc7bc5ae7c752a48d73144fb3fd9a7881b46801f594eda9c1b0d5d50cf2aaf50</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2">CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OEH6QII5MPLCYABNKW</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">2292405030557079552</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.4 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485308</span> <span class="muted">2026-12-28T09:30:01.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 2292405030557079552</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;4000000&quot;,
+  &quot;toMuxedId&quot;: &quot;2292405030557079552&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0096096 XLM.</p></div>
+    </article>
+
+    <article class="proof">
+      <p>0.5 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 4322924495055893256, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6O76DTWKNJBTBATCU">WCBX47PN…TBATCU</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">4322924495055893256</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/a3edcc27721b648112a3f706617ce0691377a23355ed709625062294b6b30524">a3edcc27721b648112a3f706617ce0691377a23355ed709625062294b6b30524</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT">CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6O76DTWKNJBTBATCU</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">4322924495055893256</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.5 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485310</span> <span class="muted">2026-12-28T09:30:11.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 4322924495055893256</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;5000000&quot;,
+  &quot;toMuxedId&quot;: &quot;4322924495055893256&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0183105 XLM.</p></div>
+    </article>
+
+    <article class="proof">
+      <p>0.6 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 702558531715977023, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAKCN77VBSJWOPH6EYQ">WC6QNCFM…PH6EYQ</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">702558531715977023</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/39ade44619b7288b2d83e15d1f03e063308cc14807799f3ed2e1ca148dc040ec">39ade44619b7288b2d83e15d1f03e063308cc14807799f3ed2e1ca148dc040ec</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN">CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAKCN77VBSJWOPH6EYQ</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">702558531715977023</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.6 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485311</span> <span class="muted">2026-12-28T09:30:16.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 702558531715977023</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;6000000&quot;,
+  &quot;toMuxedId&quot;: &quot;702558531715977023&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0031083 XLM.</p></div>
+    </article>
+
+    <article class="proof">
+      <p>0.7 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 961395819212912717, the same number the address contains.</p>
+      <div class="chip chip--muxed-contract">
+        <span class="chip__class t-micro">Muxed contract</span>
+        <span class="t-data" title="WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUADKXSBTWJOZYJUPIA">WDC7HTTN…YJUPIA</span>
+        <span class="chip__id"><span class="t-micro muted">Mux ID</span><span class="t-data wrap">961395819212912717</span></span>
+      </div>
+      <dl class="facts">
+        <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/3e6c9b77e7d67e5cf32adb6ee33898bfbc1c41344e438ce94434ffcea4f482dc">3e6c9b77e7d67e5cf32adb6ee33898bfbc1c41344e438ce94434ffcea4f482dc</a></dd></div>
+        <div><dt class="t-label">Contract</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/contract/CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7">CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7</a></dd></div>
+        <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUADKXSBTWJOZYJUPIA</span></dd></div>
+        <div><dt class="t-label">Customer</dt><dd><span class="t-data wrap">961395819212912717</span></dd></div>
+        <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">0.7 XLM</span></dd></div>
+        <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6485313</span> <span class="muted">2026-12-28T09:30:26.000Z</span></dd></div>
+        <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 961395819212912717</span></dd></div>
+        
+      </dl>
+      <details class="disclosure">
+        <summary class="t-label">Full ledger record</summary>
+        <div class="disclosure__body"><div class="code"><pre tabindex="0" role="region" aria-label="Ledger record"><code>{
+  &quot;type&quot;: &quot;transfer&quot;,
+  &quot;contract&quot;: &quot;CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&quot;,
+  &quot;from&quot;: &quot;GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5&quot;,
+  &quot;to&quot;: &quot;CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7&quot;,
+  &quot;asset&quot;: &quot;native&quot;,
+  &quot;amount&quot;: &quot;7000000&quot;,
+  &quot;toMuxedId&quot;: &quot;961395819212912717&quot;
+}</code></pre></div></div>
+      </details>
+      <div class="proof__simulated"><span class="badge badge--neutral t-micro">Simulated, not submitted</span><p class="t-label muted">The dry run before this transfer predicted a fee of at most 0.0043211 XLM.</p></div>
+    </article>
+      <h2 class="t-title">Every kind of address</h2>
+      <p>These went to accounts and contracts that Sluice set up for its own demonstration.</p>
 
     <article class="proof">
       <p>25 TUSD reached a smart contract address with a customer number, and the ledger recorded customer number 4051, the same number the address contains.</p>
@@ -1107,7 +1335,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/62942c7dfbeb8e68ca0606568bf9afc86d8bf2cba20c9b15a44845304fcbc007">62942c7dfbeb8e68ca0606568bf9afc86d8bf2cba20c9b15a44845304fcbc007</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXMAAAAAAAAAAP2P3F4</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">25 TUSD</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477717</span> <span class="muted">2026-12-27T22:57:25.000Z</span></dd></div>
         <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 4051</span></dd></div>
@@ -1137,7 +1367,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/d774df3d8a02bf1f72a1ce7efefaec964a99fe893c2c068c70a32aa72455499e">d774df3d8a02bf1f72a1ce7efefaec964a99fe893c2c068c70a32aa72455499e</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">25 PTS</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477728</span> <span class="muted">2026-12-27T22:58:20.000Z</span></dd></div>
         
@@ -1165,7 +1397,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/95c208b24c1aa28cc99cc96e52ffa28d6b2a7f518e4af403f960dafcfc98a3a7">95c208b24c1aa28cc99cc96e52ffa28d6b2a7f518e4af403f960dafcfc98a3a7</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">25 PTS</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477733</span> <span class="muted">2026-12-27T22:58:45.000Z</span></dd></div>
         
@@ -1193,7 +1427,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/da602e460b6e18e1de4b4a1db4b0d130d886e3762691057bd1b63f518e32e777">da602e460b6e18e1de4b4a1db4b0d130d886e3762691057bd1b63f518e32e777</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">GCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIQML</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">120.5 TUSD</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477755</span> <span class="muted">2026-12-27T23:00:35.000Z</span></dd></div>
         
@@ -1222,7 +1458,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/67c672ac9e39c834f967c88a6774858b8dfc194d365a7b39cc4754c91eb951fc">67c672ac9e39c834f967c88a6774858b8dfc194d365a7b39cc4754c91eb951fc</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">MCZDZCJW5CL6MVXAPDOSL5RQSCRT7LJROQVKAG4ZKTWLR7R572UCIAAAAAAAAAAECLJXE</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">75.25 TUSD</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477756</span> <span class="muted">2026-12-27T23:00:40.000Z</span></dd></div>
         <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 1042</span></dd></div>
@@ -1252,7 +1490,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/4d769df3e0f72a33c64f1dcb203dd17e41261001a1075b2ee3c1e1944c25e40a">4d769df3e0f72a33c64f1dcb203dd17e41261001a1075b2ee3c1e1944c25e40a</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">CC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXNNVT</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">40 TUSD</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477757</span> <span class="muted">2026-12-27T23:00:45.000Z</span></dd></div>
         
@@ -1281,7 +1521,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/2f32c5e64c468c064a60d21b95048d5cbeac719a4ddefd7e37b5d2a616b796f4">2f32c5e64c468c064a60d21b95048d5cbeac719a4ddefd7e37b5d2a616b796f4</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXMAAAAAAAAAAQSJPBK</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">250 TUSD</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477759</span> <span class="muted">2026-12-27T23:00:55.000Z</span></dd></div>
         <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 4242</span></dd></div>
@@ -1311,7 +1553,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/dd855906f48c725fa74d36926b0c14cd1a50b1742c719c673c716141a83e3aba">dd855906f48c725fa74d36926b0c14cd1a50b1742c719c673c716141a83e3aba</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXMAAAAAAAAAAAADLLK</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">10 TUSD</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477761</span> <span class="muted">2026-12-27T23:01:05.000Z</span></dd></div>
         <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 0</span></dd></div>
@@ -1341,7 +1585,9 @@ code {
       </div>
       <dl class="facts">
         <div><dt class="t-label">Transaction</dt><dd><a class="t-data wrap" href="https://stellar.expert/explorer/testnet/tx/b5ec0be53f3063310b19896560e0c6134528afe15ad5185a0d7586ad1581a680">b5ec0be53f3063310b19896560e0c6134528afe15ad5185a0d7586ad1581a680</a></dd></div>
+        
         <div><dt class="t-label">Destination</dt><dd><span class="t-data wrap">WC4SUL7OOVTFIYJP75DO67QLUPBAU7WEPK6RWHN6QGMIRTRK2ZWXN77777777777743RG</span></dd></div>
+        
         <div><dt class="t-label">Amount</dt><dd><span class="t-data wrap">5.0000001 XLM</span></dd></div>
         <div><dt class="t-label">Ledger</dt><dd><span class="t-data wrap">6477763</span> <span class="muted">2026-12-27T23:01:15.000Z</span></dd></div>
         <div><dt class="t-label">Recorded id</dt><dd><span class="t-data wrap">to_muxed_id: 18446744073709551615</span></dd></div>

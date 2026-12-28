@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import Database from "better-sqlite3";
 import { ROOT } from "./lib.ts";
+import { ENOUGH, OUTSIDE } from "./outside.ts";
 import type { WithdrawalRow } from "../packages/server/src/store.ts";
 import { proofBlock, type ProofBlock } from "../packages/server/src/views.ts";
 
@@ -19,7 +20,10 @@ const setting = db.prepare("SELECT value FROM settings WHERE key = 'contracts'")
 db.close();
 
 const explorerUrl = "https://stellar.expert/explorer/testnet";
-const proofs = rows.map((row) => proofBlock(row, { explorerUrl }));
+const all = rows.map((row) => proofBlock(row, { explorerUrl }));
+const isOutside = (proof: ProofBlock) => proof.destination.class === "muxed-contract" && OUTSIDE.includes(proof.destination.base);
+const outside = all.filter(isOutside);
+const proofs = all.filter((proof) => !isOutside(proof));
 const contracts = setting ? (JSON.parse(setting.value) as { vault: string; assetContract: string; token: string }) : undefined;
 
 const missing = (["classic", "muxed", "contract", "muxed-contract"] as const).filter(
@@ -30,14 +34,20 @@ if (missing.length > 0 || !contracts) {
   process.exit(1);
 }
 
+const reached = new Set(outside.map((proof) => proof.destination.base)).size;
+if (reached < ENOUGH) {
+  console.error(`Only ${reached} contracts that Sluice did not deploy have been paid. Run \`pnpm interop\` first.`);
+  process.exit(1);
+}
+
 mkdirSync(resolve(ROOT, "evidence"), { recursive: true });
 writeFileSync(
   resolve(ROOT, "evidence/evidence.json"),
-  `${JSON.stringify({ network: "Stellar testnet", contracts, proofs }, null, 2)}\n`,
+  `${JSON.stringify({ network: "Stellar testnet", contracts, proofs, outside }, null, 2)}\n`,
 );
-writeFileSync(resolve(ROOT, "evidence/index.html"), page(proofs));
+writeFileSync(resolve(ROOT, "evidence/index.html"), page());
 for (const name of ["README.md", "SUBMISSION.md"]) updateDocument(resolve(ROOT, name));
-console.log(`${proofs.length} settled withdrawals written to evidence/`);
+console.log(`${all.length} settled withdrawals written to evidence/`);
 
 function escape(text: string | number): string {
   return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -66,7 +76,9 @@ function block(proof: ProofBlock): string {
       </div>
       <dl class="facts">
         ${fact("Transaction", link(proof.hash, proof.explorerUrl))}
+        ${isOutside(proof) ? fact("Contract", link(destination.base, `${explorerUrl}/contract/${destination.base}`)) : ""}
         ${fact("Destination", data(destination.address))}
+        ${isOutside(proof) ? fact("Customer", data(destination.id!)) : ""}
         ${fact("Amount", data(`${proof.amount} ${proof.asset.code}`))}
         ${fact("Ledger", `${data(proof.ledger)} <span class="muted">${escape(proof.closedAt)}</span>`)}
         ${proof.toMuxedId === null ? "" : fact("Recorded id", data(`to_muxed_id: ${proof.toMuxedId}`))}
@@ -85,7 +97,7 @@ function block(proof: ProofBlock): string {
 }
 
 /** One file with nothing to fetch, styled by the same sheets as the console. */
-function page(all: ProofBlock[]): string {
+function page(): string {
   const read = (file: string) => readFileSync(resolve(ROOT, "apps/console", file), "utf8");
   const css = ["tokens", "base", "components"]
     .map((name) => read(`src/styles/${name}.css`))
@@ -110,7 +122,12 @@ ${css}
       <div class="mark" style="width: 64px; height: 64px" aria-hidden="true">${mark.trim()}</div>
       <h1 class="t-display">Withdrawals the public ledger confirms</h1>
       <p>Each entry is a transfer Sluice sent on Stellar's public test network. Every link opens an explorer run by someone else, where the amount, the destination and the customer number can be checked without trusting this page.</p>
-${all.map(block).join("\n")}
+      <h2 class="t-title" id="outside">Paid into contracts Sluice did not deploy</h2>
+      <p>These ${outside.length} destinations belong to contracts that other accounts put on the test network. Sluice did not deploy them and has no control over them. Each was paid through an address with its own customer number, and the ledger recorded that number.</p>
+${outside.map(block).join("\n")}
+      <h2 class="t-title">Every kind of address</h2>
+      <p>These went to accounts and contracts that Sluice set up for its own demonstration.</p>
+${proofs.map(block).join("\n")}
     </main>
   </body>
 </html>
@@ -130,6 +147,14 @@ function updateDocument(file: string): void {
         `| ${names[proof.destination.class]} | ${proof.amount} ${proof.asset.code} | ${proof.toMuxedId === null ? "none" : `\`${proof.toMuxedId}\``} | ${proof.ledger} | [\`${proof.hash}\`](${proof.explorerUrl}) |`,
     ),
   ].join("\n");
+  const foreign = [
+    "| Contract, then the full `W…` destination | Customer number in the address | Recorded `to_muxed_id` | Amount | Ledger | Transaction |",
+    "|---|---|---|---|---|---|",
+    ...outside.map(
+      ({ destination, ...proof }) =>
+        `| [\`${destination.base}\`](${explorerUrl}/contract/${destination.base})<br>\`${destination.address}\` | \`${destination.id}\` | \`${proof.toMuxedId}\` | ${proof.amount} ${proof.asset.code} | ${proof.ledger} | [\`${proof.hash}\`](${proof.explorerUrl}) |`,
+    ),
+  ].join("\n");
   const ids = [
     "| Contract | Id |",
     "|---|---|",
@@ -139,5 +164,5 @@ function updateDocument(file: string): void {
   ].join("\n");
   const fill = (source: string, name: string, content: string) =>
     source.replace(new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`), `$1\n${content}\n$2`);
-  writeFileSync(file, fill(fill(text, "transactions", table), "contracts", ids));
+  writeFileSync(file, fill(fill(fill(text, "transactions", table), "outside", foreign), "contracts", ids));
 }

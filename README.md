@@ -50,6 +50,24 @@ To check without running anything, open the transactions below. The same list wi
 
 The numbers `0` and `18446744073709551615` are the smallest and largest an address can hold.
 
+## Paid into contracts Sluice did not deploy
+
+The `W…` transfers above went to Sluice's own demo vault. The ones below did not. Each destination belongs to a contract that another account put on testnet, which Sluice did not deploy and does not control. The contract is the first line and the full address that was paid is the second.
+
+<!-- outside:start -->
+| Contract, then the full `W…` destination | Customer number in the address | Recorded `to_muxed_id` | Amount | Ledger | Transaction |
+|---|---|---|---|---|---|
+| [`CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK`](https://stellar.expert/explorer/testnet/contract/CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK)<br>`WBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYQO5PVUHJ2IBJANMO4` | `4300846447439390979` | `4300846447439390979` | 0.1 XLM | 6485303 | [`abc6b111425d538939b80708718d4db5476647672ed6f90940b981d94559afc3`](https://stellar.expert/explorer/testnet/tx/abc6b111425d538939b80708718d4db5476647672ed6f90940b981d94559afc3) |
+| [`CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ`](https://stellar.expert/explorer/testnet/contract/CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ)<br>`WCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62ESVTUXVIGHQB4JLM` | `1321134892303052815` | `1321134892303052815` | 0.2 XLM | 6485305 | [`c5b0e66af6d678769be3a2f32aa321b3b728c7d0692c07171ce3ee33ab0fb053`](https://stellar.expert/explorer/testnet/tx/c5b0e66af6d678769be3a2f32aa321b3b728c7d0692c07171ce3ee33ab0fb053) |
+| [`CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6`](https://stellar.expert/explorer/testnet/contract/CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6)<br>`WCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QIIKEKFVOK6OBTBMIW` | `2397130421226291608` | `2397130421226291608` | 0.3 XLM | 6485307 | [`a1e5b7026ffda5976c3e2ef56ac8eb016e9c1231599b9f4b0483b594dda8e1fc`](https://stellar.expert/explorer/testnet/tx/a1e5b7026ffda5976c3e2ef56ac8eb016e9c1231599b9f4b0483b594dda8e1fc) |
+| [`CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2`](https://stellar.expert/explorer/testnet/contract/CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2)<br>`WANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OEH6QII5MPLCYABNKW` | `2292405030557079552` | `2292405030557079552` | 0.4 XLM | 6485308 | [`bc7bc5ae7c752a48d73144fb3fd9a7881b46801f594eda9c1b0d5d50cf2aaf50`](https://stellar.expert/explorer/testnet/tx/bc7bc5ae7c752a48d73144fb3fd9a7881b46801f594eda9c1b0d5d50cf2aaf50) |
+| [`CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT`](https://stellar.expert/explorer/testnet/contract/CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT)<br>`WCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6O76DTWKNJBTBATCU` | `4322924495055893256` | `4322924495055893256` | 0.5 XLM | 6485310 | [`a3edcc27721b648112a3f706617ce0691377a23355ed709625062294b6b30524`](https://stellar.expert/explorer/testnet/tx/a3edcc27721b648112a3f706617ce0691377a23355ed709625062294b6b30524) |
+| [`CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN`](https://stellar.expert/explorer/testnet/contract/CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN)<br>`WC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAKCN77VBSJWOPH6EYQ` | `702558531715977023` | `702558531715977023` | 0.6 XLM | 6485311 | [`39ade44619b7288b2d83e15d1f03e063308cc14807799f3ed2e1ca148dc040ec`](https://stellar.expert/explorer/testnet/tx/39ade44619b7288b2d83e15d1f03e063308cc14807799f3ed2e1ca148dc040ec) |
+| [`CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7`](https://stellar.expert/explorer/testnet/contract/CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7)<br>`WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUADKXSBTWJOZYJUPIA` | `961395819212912717` | `961395819212912717` | 0.7 XLM | 6485313 | [`3e6c9b77e7d67e5cf32adb6ee33898bfbc1c41344e438ce94434ffcea4f482dc`](https://stellar.expert/explorer/testnet/tx/3e6c9b77e7d67e5cf32adb6ee33898bfbc1c41344e438ce94434ffcea4f482dc) |
+<!-- outside:end -->
+
+`pnpm interop` makes these transfers and `pnpm verify` reads each one back from the ledger. They show that the payment and the number arrive. What each contract does with the number is up to that contract.
+
 ## Contracts on testnet
 
 <!-- contracts:start -->
@@ -62,7 +80,7 @@ The numbers `0` and `18446744073709551615` are the smallest and largest an addre
 
 Each installation deploys its own vault, owned by its own key, so yours will have a different id. The console reads the id from the service.
 
-The Stellar test network is reset from time to time, which removes its history. After a reset these links stop working. `pnpm matrix && pnpm evidence` makes new ones.
+The Stellar test network is reset from time to time, which removes its history. After a reset these links stop working. `pnpm matrix && pnpm interop && pnpm evidence` makes new ones, as long as those other contracts have been deployed again.
 
 ## How a destination is paid
 
@@ -84,6 +102,7 @@ Some instructions are refused, always with a reason and a next step. A memo cann
 | `pnpm test:live` | Service tests against testnet |
 | `pnpm test:contracts` | Contract tests. Needs Rust |
 | `pnpm matrix` | Send one withdrawal to every address type. Stop `pnpm start` first |
+| `pnpm interop` | Pay contracts Sluice did not deploy, and check the recorded numbers. Stop `pnpm start` first |
 | `pnpm evidence` | Write `evidence/` and the tables above from settled withdrawals |
 | `pnpm verify` | The full check, including a clean clone and a browser run. Commit first, and run `pnpm exec playwright install chromium` once |
 

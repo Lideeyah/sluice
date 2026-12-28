@@ -354,5 +354,266 @@
         "fee": "0.0137703"
       }
     }
+  ],
+  "outside": [
+    {
+      "claim": "0.1 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 4300846447439390979, the same number the address contains.",
+      "hash": "abc6b111425d538939b80708718d4db5476647672ed6f90940b981d94559afc3",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/abc6b111425d538939b80708718d4db5476647672ed6f90940b981d94559afc3",
+      "destination": {
+        "address": "WBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYQO5PVUHJ2IBJANMO4",
+        "class": "muxed-contract",
+        "base": "CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK",
+        "id": "4300846447439390979"
+      },
+      "amount": "0.1",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485303,
+      "closedAt": "2026-12-28T09:29:36.000Z",
+      "feeCharged": "0.0147202",
+      "toMuxedId": "4300846447439390979",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CBZAE6K6MTVPDQZFTRGAMIEVB2XZ4ZLSLNHRD6LUUAGLYKU7O6OYRPAK",
+        "asset": "native",
+        "amount": "1000000",
+        "toMuxedId": "4300846447439390979"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0183105"
+      }
+    },
+    {
+      "claim": "0.2 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 1321134892303052815, the same number the address contains.",
+      "hash": "c5b0e66af6d678769be3a2f32aa321b3b728c7d0692c07171ce3ee33ab0fb053",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c5b0e66af6d678769be3a2f32aa321b3b728c7d0692c07171ce3ee33ab0fb053",
+      "destination": {
+        "address": "WCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62ESVTUXVIGHQB4JLM",
+        "class": "muxed-contract",
+        "base": "CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ",
+        "id": "1321134892303052815"
+      },
+      "amount": "0.2",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485305,
+      "closedAt": "2026-12-28T09:29:46.000Z",
+      "feeCharged": "0.0017255",
+      "toMuxedId": "1321134892303052815",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CCA634SMJFPZ2WXTK2CFH2MHK6R4BIY4MPV5WFGHXNRB7H2CE3E62IGQ",
+        "asset": "native",
+        "amount": "2000000",
+        "toMuxedId": "1321134892303052815"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0033663"
+      }
+    },
+    {
+      "claim": "0.3 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 2397130421226291608, the same number the address contains.",
+      "hash": "a1e5b7026ffda5976c3e2ef56ac8eb016e9c1231599b9f4b0483b594dda8e1fc",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a1e5b7026ffda5976c3e2ef56ac8eb016e9c1231599b9f4b0483b594dda8e1fc",
+      "destination": {
+        "address": "WCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QIIKEKFVOK6OBTBMIW",
+        "class": "muxed-contract",
+        "base": "CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6",
+        "id": "2397130421226291608"
+      },
+      "amount": "0.3",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485307,
+      "closedAt": "2026-12-28T09:29:56.000Z",
+      "feeCharged": "0.0021154",
+      "toMuxedId": "2397130421226291608",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CCYLKXZTIISWNRBT4YQMHBD7XRPC4MSID5VPX2RNUNZACQFNFV3QJCS6",
+        "asset": "native",
+        "amount": "3000000",
+        "toMuxedId": "2397130421226291608"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0038147"
+      }
+    },
+    {
+      "claim": "0.4 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 2292405030557079552, the same number the address contains.",
+      "hash": "bc7bc5ae7c752a48d73144fb3fd9a7881b46801f594eda9c1b0d5d50cf2aaf50",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bc7bc5ae7c752a48d73144fb3fd9a7881b46801f594eda9c1b0d5d50cf2aaf50",
+      "destination": {
+        "address": "WANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OEH6QII5MPLCYABNKW",
+        "class": "muxed-contract",
+        "base": "CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2",
+        "id": "2292405030557079552"
+      },
+      "amount": "0.4",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485308,
+      "closedAt": "2026-12-28T09:30:01.000Z",
+      "feeCharged": "0.0071543",
+      "toMuxedId": "2292405030557079552",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CANNB2BT6SQBZLHU4BEB67LZAZPAXKPZQ3AGNOMHZRU4RJKYMM6OFUH2",
+        "asset": "native",
+        "amount": "4000000",
+        "toMuxedId": "2292405030557079552"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0096096"
+      }
+    },
+    {
+      "claim": "0.5 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 4322924495055893256, the same number the address contains.",
+      "hash": "a3edcc27721b648112a3f706617ce0691377a23355ed709625062294b6b30524",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a3edcc27721b648112a3f706617ce0691377a23355ed709625062294b6b30524",
+      "destination": {
+        "address": "WCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6O76DTWKNJBTBATCU",
+        "class": "muxed-contract",
+        "base": "CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT",
+        "id": "4322924495055893256"
+      },
+      "amount": "0.5",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485310,
+      "closedAt": "2026-12-28T09:30:11.000Z",
+      "feeCharged": "0.0147202",
+      "toMuxedId": "4322924495055893256",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CCBX47PN5DKGQZAUCS4MAMU6PUDZISSKN7IDIP3KY5A6ZYXNZMEX6XZT",
+        "asset": "native",
+        "amount": "5000000",
+        "toMuxedId": "4322924495055893256"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0183105"
+      }
+    },
+    {
+      "claim": "0.6 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 702558531715977023, the same number the address contains.",
+      "hash": "39ade44619b7288b2d83e15d1f03e063308cc14807799f3ed2e1ca148dc040ec",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/39ade44619b7288b2d83e15d1f03e063308cc14807799f3ed2e1ca148dc040ec",
+      "destination": {
+        "address": "WC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAKCN77VBSJWOPH6EYQ",
+        "class": "muxed-contract",
+        "base": "CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN",
+        "id": "702558531715977023"
+      },
+      "amount": "0.6",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485311,
+      "closedAt": "2026-12-28T09:30:16.000Z",
+      "feeCharged": "0.0015011",
+      "toMuxedId": "702558531715977023",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CC6QNCFMTSBRP7MANJ6YBEHHHWWYKBMBCI5BYRPDC27E3NAF2LOAK5PN",
+        "asset": "native",
+        "amount": "6000000",
+        "toMuxedId": "702558531715977023"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0031083"
+      }
+    },
+    {
+      "claim": "0.7 XLM reached a smart contract address with a customer number, and the ledger recorded customer number 961395819212912717, the same number the address contains.",
+      "hash": "3e6c9b77e7d67e5cf32adb6ee33898bfbc1c41344e438ce94434ffcea4f482dc",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/3e6c9b77e7d67e5cf32adb6ee33898bfbc1c41344e438ce94434ffcea4f482dc",
+      "destination": {
+        "address": "WDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUADKXSBTWJOZYJUPIA",
+        "class": "muxed-contract",
+        "base": "CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7",
+        "id": "961395819212912717"
+      },
+      "amount": "0.7",
+      "asset": {
+        "ref": "native",
+        "code": "XLM",
+        "decimals": 7,
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "route": "contract-transfer",
+      "ledger": 6485313,
+      "closedAt": "2026-12-28T09:30:26.000Z",
+      "feeCharged": "0.0025557",
+      "toMuxedId": "961395819212912717",
+      "event": {
+        "type": "transfer",
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "from": "GC3D5PH3DPRELBLQZWVMQTMGDRO44VFIZGFP3DHI4O3OFCBS2KF36EW5",
+        "to": "CDC7HTTN4SRHUJ7JS4ZJQRTT2EXWP6EAOZSP34FQUDXUEXGKEGVUA6B7",
+        "asset": "native",
+        "amount": "7000000",
+        "toMuxedId": "961395819212912717"
+      },
+      "credit": null,
+      "dryRun": {
+        "status": "SIMULATED, NOT SUBMITTED",
+        "fee": "0.0043211"
+      }
+    }
   ]
 }

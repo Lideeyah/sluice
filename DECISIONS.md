@@ -76,6 +76,13 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 - **A second small contract, `contracts/token`,** is a custom token. It exists so that the refusal and the fallback run against a real contract.
 - **The compiled contracts are committed,** so running Sluice does not need Rust.
 
+## Paying contracts Sluice did not deploy
+
+- **The evidence includes contracts that belong to others.** Paying only the demo vault would show a system that had paid nobody but itself. `pnpm interop` pays contracts put on testnet by other accounts, before this project began, and compares each recorded number with the address.
+- **An entry on the ledger does not mean a contract is live.** An archived contract still returns one, with a time to live of zero. The script checks the time to live. One of the eight contracts considered was archived, so it was skipped.
+- **The amounts are small and in XLM.** No trustline or third asset is involved, and nothing sent can be expected back.
+- **The proof is read from two places.** The RPC server forgets events after about a week. Horizon keeps the recorded number as `destination_muxed_id`, so the check still works after that.
+
 ## Interface
 
 - **The route badge reads `CONTRACT TRANSFER`, not `SAC TRANSFER`.** The design system asks for the second in section 6 and rules out the term in section 11. Section 11 is the hard requirement. The Integrate page uses the technical name.
@@ -98,4 +105,4 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 
 ## What the verification checks beyond the brief
 
-Checks 0, 20, 21, 22 and 23 were added: font licences and the mark, types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.
+Checks 0 and 20 to 24 were added: the transfers to other contracts, font licences and the mark, types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.
