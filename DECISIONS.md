@@ -7,7 +7,7 @@
 | `@stellar/stellar-sdk` | 17.5.0 |
 | Stellar CLI | 30.1.0 |
 | `soroban-sdk` (Rust) | 30.1.0 |
-| Node | 24.13.0 (22 or later supported) |
+| Node | 24.13.0 (22.22 or later, 24, and 26 or later supported) |
 | pnpm | 12.31.0 |
 | Testnet | protocol 30, RPC 30.0.1, core 30.0.0 |
 
@@ -100,9 +100,10 @@ The evidence is in [docs/protocol-notes.md](docs/protocol-notes.md).
 
 - Reading account existence by planning a payment from the account to itself. It worked, but a direct ledger lookup says what it means.
 - Colouring the select arrows with CSS gradients. The design system has no gradients, so they are drawn icons.
-- Leaving installation to pnpm, which installs before running a script. It does not when one script starts another, and older versions never do, so `pnpm start` now checks for itself. The clean clone check found this.
+- Leaving installation to pnpm, which installs before running a script. It does not when one script starts another, and older versions never do, so `pnpm start` now checks for itself. The clean clone check found this. Every other command that uses the built code now runs the same set-up first, because `pnpm verify` could not start in a new clone.
+- Writing evidence from the local record alone. After a reset of the test network that would publish links to transactions it no longer has, so each one is looked up first.
 - Assuming a dry run could be captured alone as evidence. It has no public record, so it only appears beside a settled transfer.
 
 ## What the verification checks beyond the brief
 
-Checks 0 and 20 to 24 were added: the transfers to other contracts, font licences and the mark, types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.
+Checks 0 and 20 to 25 were added: starting without pnpm, the transfers to other contracts, font licences and the mark, types and unit tests, reduced motion, installing the library in an empty project to run the documented example, and overlapping readings of the account. The last came from a failure seen once in the walk: a reading taken before a payment arrived after it and brought back the old balance. Ledger results are read with the Stellar SDK and Horizon directly, so Sluice does not vouch for itself. The design tokens are written out a second time in `scripts/design.ts` for the same reason.

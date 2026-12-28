@@ -16,10 +16,16 @@ It is three things that share one library:
 
 ## Check it in five minutes
 
-You need [Node](https://nodejs.org) 22 or later and [pnpm](https://pnpm.io/installation). From the repository:
+You need [Node](https://nodejs.org) 22.22 or later, 24, or 26 or later, and [pnpm](https://pnpm.io/installation). From the repository:
 
 ```bash
 pnpm start
+```
+
+Without pnpm, this does the same using the npm that comes with Node:
+
+```bash
+npx --yes pnpm@12.31.0 start
 ```
 
 That installs, builds and runs everything, then prints an address: `http://localhost:4780`. The first start opens a test account and deploys a vault contract, which takes about a minute. The console shows its progress.
@@ -30,9 +36,11 @@ That installs, builds and runs everything, then prints an address: `http://local
 4. Open the **Queue**, then **Evidence**, using the buttons on the receipt.
 5. Go back to **Compose** and try the other sample addresses. Then add a memo to a muxed contract address, or choose the PTS token, to see how a blocked payment is explained.
 
-To check without running anything, open the transactions below. The same list with full detail is in [`evidence/index.html`](evidence/index.html).
+To check without running anything, open the transactions below. The same list with full detail is at [lideeyah.github.io/sluice](https://lideeyah.github.io/sluice/), which is [`evidence/index.html`](evidence/index.html) published as it is.
 
 ## Transactions on testnet
+
+The machine-readable version is [`evidence/evidence.json`](evidence/evidence.json), under `proofs`.
 
 <!-- transactions:start -->
 | Destination | Amount | Recorded `to_muxed_id` | Ledger | Transaction |
@@ -52,7 +60,7 @@ The numbers `0` and `18446744073709551615` are the smallest and largest an addre
 
 ## Paid into contracts Sluice did not deploy
 
-The `W…` transfers above went to Sluice's own demo vault. The ones below did not. Each destination belongs to a contract that another account put on testnet, which Sluice did not deploy and does not control. The contract is the first line and the full address that was paid is the second.
+The `W…` transfers above went to Sluice's own demo vault. The ones below did not. Each destination belongs to a contract that another account put on testnet, which Sluice did not deploy and does not control. The contract is the first line and the full address that was paid is the second. The machine-readable version is [`evidence/evidence.json`](evidence/evidence.json), under `outside`.
 
 <!-- outside:start -->
 | Contract, then the full `W…` destination | Customer number in the address | Recorded `to_muxed_id` | Amount | Ledger | Transaction |
@@ -104,7 +112,7 @@ Some instructions are refused, always with a reason and a next step. A memo cann
 | `pnpm matrix` | Send one withdrawal to every address type. Stop `pnpm start` first |
 | `pnpm interop` | Pay contracts Sluice did not deploy, and check the recorded numbers. Stop `pnpm start` first |
 | `pnpm evidence` | Write `evidence/` and the tables above from settled withdrawals |
-| `pnpm verify` | The full check, including a clean clone and a browser run. Commit first, and run `pnpm exec playwright install chromium` once |
+| `pnpm verify` | The full check, including a clean clone and a browser run. Commit first |
 
 Settings are in `.env`, which the first start creates with a new test key: `SLUICE_PORT`, `SLUICE_HOST`, `SLUICE_DATABASE`, `SLUICE_RPC_URL` and `SLUICE_OPERATOR_SECRET`.
 
@@ -119,5 +127,6 @@ The vault does not learn about deposits by itself. Stellar does not notify a con
 - [Adopting Sluice in an existing payout path](docs/adoption.md)
 - [Protocol notes, with the transactions behind them](docs/protocol-notes.md)
 - [Decisions](DECISIONS.md)
+- [Run and check instructions on one page](AGENTS.md)
 
 MIT licensed. The bundled fonts, Schibsted Grotesk and JetBrains Mono, are under the SIL Open Font License 1.1. Its text is beside the files in `apps/console/public/fonts`.

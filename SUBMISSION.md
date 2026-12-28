@@ -44,7 +44,7 @@ All of it was written during the submission window.
 
 ## Verify it in five minutes
 
-With Node 22 or later and pnpm installed:
+With Node 22.22 or later, 24, or 26 or later, and pnpm installed (without pnpm, use `npx --yes pnpm@12.31.0 start`):
 
 ```bash
 pnpm start
