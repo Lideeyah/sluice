@@ -333,22 +333,29 @@ async function completeness(): Promise<void> {
     return `${files.length} files read`;
   });
 
-  await check(26, "An unsupported version of Node is told which one to install", () => {
-    const { engines } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { engines: { node: string } };
-    const refused = ["22.21.0", "23.5.0", "25.1.0"];
-    const accepted = ["22.22.0", "24.24.0", "26.0.0"];
-    for (const version of accepted) same(nodeVersionProblem(`v${version}`, engines.node), null, `message for ${version}`);
-    for (const version of refused) {
-      const message = nodeVersionProblem(`v${version}`, engines.node);
+  await check(26, "An unsupported version of Node is told to install the one Sluice is tested on", () => {
+    const { engines, testedNodeVersion: tested } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
+      engines: { node: string };
+      testedNodeVersion: number;
+    };
+    const problem = (version: string) => nodeVersionProblem(`v${version}`, engines.node, tested);
+
+    assert(Number.isInteger(tested), `testedNodeVersion is ${tested}, not a whole number`);
+    same(tested % 2, 0, `remainder of testedNodeVersion ${tested}`);
+    // "Install Node 24" gets the newest 24, so that is what the range has to accept.
+    same(problem(`${tested}.999.999`), null, `message for the tested version, ${tested}`);
+    assert(readFileSync(join(ROOT, "AGENTS.md"), "utf8").includes(`Tested on ${tested}.`), `AGENTS.md does not say Sluice is tested on ${tested}`);
+
+    for (const version of ["22.22.0", "24.24.0", "26.0.0"]) same(problem(version), null, `message for ${version}`);
+    for (const version of ["22.21.0", "23.5.0", "25.1.0"]) {
+      const message = problem(version);
       assert(message !== null, `${version} was accepted`);
       assert(message.includes(`Node ${version}`), `${version} was not named: ${message}`);
       assert(!/[\^|<>=~]/.test(message), `The message contains version syntax: ${message}`);
-      const suggested = [...message.matchAll(/Install Node (\d+)/g)].map((match) => Number(match[1]));
-      same(suggested.length, 1, `versions suggested for ${version}`);
-      same(suggested[0]! % 2, 0, "remainder of the suggested version");
-      same(nodeVersionProblem(`v${suggested[0]}.0.0`, engines.node), null, "message for the suggested version");
+      const suggested = [...message.matchAll(/Install Node (\S+?),/g)].map((match) => match[1]);
+      same(suggested.join(), String(tested), `version suggested for ${version}`);
     }
-    return nodeVersionProblem(`v${refused[1]}`, engines.node)!;
+    return problem("23.5.0")!;
   });
 
   await check(12, "A clean clone installs, builds and starts with one command", async () => {

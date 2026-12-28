@@ -8,6 +8,7 @@
   "engines": {
     "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
   },
+  "testedNodeVersion": 24,
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "pnpm:devPreinstall": "node scripts/setup.mjs --check-node",

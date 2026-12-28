@@ -9,8 +9,8 @@ import { nodeVersionProblem } from "./node-version.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
-const { engines } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
-const problem = nodeVersionProblem(process.version, engines.node);
+const { engines, testedNodeVersion } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+const problem = nodeVersionProblem(process.version, engines.node, testedNodeVersion);
 if (problem) {
   console.error(problem);
   process.exit(1);

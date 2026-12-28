@@ -14,9 +14,10 @@ function numbers(text) {
  *
  * @param {string} version such as v24.13.0
  * @param {string} range the `engines.node` value from package.json
+ * @param {number} tested the `testedNodeVersion` value from package.json, which is the one to recommend
  * @returns {string | null}
  */
-export function nodeVersionProblem(version, range) {
+export function nodeVersionProblem(version, range, tested) {
   const [major = 0, minor = 0, patch = 0] = numbers(version);
   const allowed = range.split("||").map((part) => {
     const match = /^(\^|>=)(\d+\.\d+\.\d+)$/.exec(part.trim());
@@ -31,9 +32,5 @@ export function nodeVersionProblem(version, range) {
   });
   if (works) return null;
 
-  // Even-numbered versions are the ones Node supports for years. A range with no
-  // upper end is taken to start at the newest one it was written for.
-  const even = allowed.flatMap(({ open, from }) => (from % 2 === 0 ? [from] : open ? [from + 1] : []));
-  if (even.length === 0) throw new Error(`${range} allows no even-numbered version`);
-  return `You are running Node ${major}.${minor}.${patch}, which will not work with Sluice. Install Node ${Math.max(...even)}, then run the same command again.`;
+  return `You are running Node ${major}.${minor}.${patch}, which will not work with Sluice. Install Node ${tested}, then run the same command again.`;
 }
