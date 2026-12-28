@@ -10,6 +10,7 @@
   },
   "packageManager": "pnpm@12.31.0",
   "scripts": {
+    "pnpm:devPreinstall": "node scripts/setup.mjs --check-node",
     "start": "node scripts/start.mjs",
     "build": "pnpm --filter @sluice/core build && pnpm --filter @sluice/core pack-tarball && pnpm --filter @sluice/console build && pnpm --filter @sluice/server build",
     "dev": "pnpm --filter @sluice/core build && pnpm --parallel --filter @sluice/server --filter @sluice/console dev",

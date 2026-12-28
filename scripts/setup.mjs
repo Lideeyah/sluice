@@ -2,11 +2,22 @@
 // file present and the build up to date. Run by `pnpm start` and by the
 // commands that use the built code, so that each works in a new clone.
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nodeVersionProblem } from "./node-version.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+
+const { engines } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+const problem = nodeVersionProblem(process.version, engines.node);
+if (problem) {
+  console.error(problem);
+  process.exit(1);
+}
+// pnpm installs packages before it runs a command, so it is also told to come
+// here first, for this check alone.
+if (process.argv.includes("--check-node")) process.exit(0);
 
 // Recent versions of pnpm do this before running a script. Older ones do not,
 // and it is skipped when one script starts another.
