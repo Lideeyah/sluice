@@ -2,7 +2,9 @@
 
 Sluice lets an exchange, custodian or anchor pay withdrawals to `W…` addresses on Stellar, and proves that each customer's number arrived with the money.
 
-A `W…` address is one smart contract plus a 64-bit customer number. Protocol 30 added them so that one contract can receive for many customers. Most payout systems cannot pay one, because they build a classic payment operation and that operation has no way to name a contract. The address is refused as invalid, and any product that issues `W…` deposit addresses is cut off from the places customer funds are held.
+A `W…` address is one smart contract plus a 64-bit customer number. Protocol 30 added them so that one contract can receive for many customers. The usual payout path builds a classic payment operation, and that operation has no way to name a contract, so the address is refused as invalid. For the person withdrawing, the money simply stays where it is. For the products that issue these addresses as deposit inboxes, it means being cut off from the places customer funds are actually held.
+
+Stellar's Protocol 30 upgrade guide asks exchanges and custodians to support withdrawals to `W…` addresses. Sluice is that support built as something an institution can run, rather than a specification it has to read.
 
 Sluice takes any Stellar destination, works out which operation it needs, tries it without sending, sends it, and returns a receipt with the number exactly as the ledger recorded it. If that number is not the one in the address, it reports a failure instead of a receipt.
 
