@@ -2,20 +2,20 @@
    use a literal colour, type size, radius or spacing step. */
 
 @font-face {
-  font-family: "Switzer";
-  src: url("/fonts/switzer-400.woff2") format("woff2");
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Switzer";
-  src: url("/fonts/switzer-500.woff2") format("woff2");
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-500.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Switzer";
-  src: url("/fonts/switzer-600.woff2") format("woff2");
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-600.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
@@ -68,7 +68,7 @@
   --shadow-pop: 0 2px 8px rgba(20, 26, 32, 0.08);
   --shadow-modal: 0 16px 48px rgba(20, 26, 32, 0.18);
 
-  --font-ui: "Switzer", ui-sans-serif, sans-serif;
+  --font-ui: "Schibsted Grotesk", ui-sans-serif, sans-serif;
   --font-data: "JetBrains Mono", ui-monospace, monospace;
 
   --text-display: 32px;

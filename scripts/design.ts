@@ -36,7 +36,7 @@ const RADII = new Set([4, 8, 12]);
 const SPACING = new Set([0, 4, 8, 12, 16, 24, 32, 48, 64]);
 /** The one layout measurement section 8 fixes. It is only allowed by name. */
 const RAIL = { name: "--rail", value: "240px" };
-const FAMILIES = ["Switzer", "JetBrains Mono"];
+const FAMILIES = ["Schibsted Grotesk", "JetBrains Mono"];
 
 const COLOUR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\)/gi;
 const COLOUR_PROPERTY = /^(color|background|background-color|border(-.+)?|outline(-color)?|fill|stroke|text-decoration-color|box-shadow|caret-color|accent-color)$/;

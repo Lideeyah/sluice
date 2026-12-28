@@ -99,4 +99,4 @@ The vault does not learn about deposits by itself. Stellar does not notify a con
 - [Protocol notes, with the transactions behind them](docs/protocol-notes.md)
 - [Decisions](DECISIONS.md)
 
-MIT licensed. The bundled fonts keep their own licences.
+MIT licensed. The bundled fonts, Schibsted Grotesk and JetBrains Mono, are under the SIL Open Font License 1.1. Its text is beside the files in `apps/console/public/fonts`.
