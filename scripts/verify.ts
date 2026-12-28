@@ -2,11 +2,11 @@
 //
 // Ledger results are read back with the Stellar SDK and Horizon directly, not
 // through Sluice, so that a mistake in Sluice cannot vouch for itself.
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { randomInt, randomUUID } from "node:crypto";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import {
@@ -22,7 +22,7 @@ import {
 } from "@sluice/core";
 import { Account, Address, Asset, Keypair, Networks, rpc, StrKey, xdr } from "@stellar/stellar-sdk";
 import { checkDesign } from "./design.ts";
-import { Client, freePort, HORIZON, recorded, recordedByHorizon, ROOT, RPC, signedRecipient, sleep, startService, stopProcess, until, type Json, type RunningService } from "./lib.ts";
+import { Client, freePort, onHorizon, recorded, recordedByHorizon, ROOT, RPC, signedRecipient, sleep, startService, stopProcess, until, type Json, type RunningService } from "./lib.ts";
 import { ENOUGH, OUTSIDE } from "./outside.ts";
 
 const NETWORK = Networks.TESTNET;
@@ -162,16 +162,6 @@ async function routing(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-
-async function onHorizon(hash: string): Promise<boolean> {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const response = await fetch(`${HORIZON}/transactions/${hash}`);
-    if (response.ok) return ((await response.json()) as { successful: boolean }).successful;
-    if (response.status === 404 && attempt >= 2) return false;
-    await sleep(1_500);
-  }
-  return false;
-}
 
 async function live(service: RunningService): Promise<void> {
   say("\nLive ledger");
@@ -343,45 +333,71 @@ async function completeness(): Promise<void> {
   });
 
   await check(12, "A clean clone installs, builds and starts with one command", async () => {
-    const generated = /^(docs\/(screenshots\/|verification-run\.txt)|evidence\/|README\.md|SUBMISSION\.md)/;
-    const dirty = git("status", "--porcelain").split("\n").filter((line) => line && !generated.test(line.slice(3)));
-    assert(dirty.length === 0, `Commit first, or the clone will not contain what is being checked:\n${dirty.join("\n")}`);
+    const vault = await startClone("pnpm", ["start"]);
+    return `pnpm start, then a funded account and vault ${vault}`;
+  });
 
-    const directory = mkdtempSync(join(tmpdir(), "sluice-clone-"));
-    const clone = join(directory, "sluice");
-    execFileSync("git", ["clone", "--quiet", ROOT, clone]);
-    const port = await freePort();
-    // What a new shell would have: none of this project's settings, nor those pnpm passes to scripts.
-    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(SLUICE_|p?npm_|INIT_CWD$|NODE_ENV$)/i.test(name)));
-    const child = spawn("pnpm", ["start"], {
-      cwd: clone,
-      env: { ...env, SLUICE_PORT: String(port) },
-      stdio: ["ignore", "pipe", "pipe"],
-      detached: true,
-    });
-    let output = "";
-    let exited: number | null | undefined;
-    child.on("exit", (code) => (exited = code));
-    child.stdout.on("data", (chunk: Buffer) => (output += chunk));
-    child.stderr.on("data", (chunk: Buffer) => (output += chunk));
+  await check(25, "A clean clone also starts where pnpm is not installed", async () => {
+    const { packageManager } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { packageManager: string };
+    const command = `npx --yes ${packageManager} start`;
+    for (const file of ["AGENTS.md", "README.md"]) {
+      assert(readFileSync(join(ROOT, file), "utf8").includes(command), `${file} does not give the command ${command}`);
+    }
+    // A path with Node and the system's own tools, and nothing else.
+    const tools = mkdtempSync(join(tmpdir(), "sluice-path-"));
+    for (const name of ["node", "npm", "npx"]) symlinkSync(join(dirname(process.execPath), name), join(tools, name));
+    const PATH = `${tools}:/usr/bin:/bin`;
     try {
-      const client = new Client(`http://localhost:${port}`);
-      const answered = async () => exited !== undefined || (await client.overview()).operator;
-      await until("the clone to answer", answered, 240_000).catch((error: Error) => {
-        throw new Error(`${error.message}\n${output.slice(-1_500)}`);
-      });
-      assert(exited === undefined, `pnpm start stopped with code ${exited}:\n${output.slice(-1_500)}`);
-      const page = await (await fetch(client.url)).text();
-      assert(page.includes('<div id="root">'), "The console was not served");
-      const overview = await client.ready();
-      return `pnpm start, then a funded account and vault ${overview.samples.vault}`;
+      const found = spawnSync("/bin/sh", ["-c", "command -v pnpm"], { env: { PATH }, encoding: "utf8" }).stdout.trim();
+      assert(found === "", `pnpm is still on the path at ${found}`);
+      const [program, ...args] = command.split(" ");
+      const vault = await startClone(program!, args, { PATH });
+      return `${command}, then a funded account and vault ${vault}`;
     } finally {
-      // The whole process group, so that the service under pnpm stops too.
-      if (exited === undefined) process.kill(-child.pid!, "SIGTERM");
-      await sleep(1_500);
-      rmSync(directory, { recursive: true, force: true, maxRetries: 5 });
+      rmSync(tools, { recursive: true, force: true });
     }
   });
+}
+
+/** Clones the last commit, starts it, and waits for its account and vault. */
+async function startClone(program: string, args: string[], extra: Record<string, string> = {}): Promise<string> {
+  const generated = /^(docs\/(screenshots\/|verification-run\.txt)|evidence\/|README\.md|SUBMISSION\.md)/;
+  const dirty = git("status", "--porcelain").split("\n").filter((line) => line && !generated.test(line.slice(3)));
+  assert(dirty.length === 0, `Commit first, or the clone will not contain what is being checked:\n${dirty.join("\n")}`);
+
+  const directory = mkdtempSync(join(tmpdir(), "sluice-clone-"));
+  const clone = join(directory, "sluice");
+  execFileSync("git", ["clone", "--quiet", ROOT, clone]);
+  const port = await freePort();
+  // What a new shell would have: none of this project's settings, nor those pnpm passes to scripts.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(SLUICE_|p?npm_|INIT_CWD$|NODE_ENV$)/i.test(name)));
+  const child = spawn(program, args, {
+    cwd: clone,
+    env: { ...env, ...extra, SLUICE_PORT: String(port) },
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
+  });
+  let output = "";
+  let exited: number | null | undefined;
+  child.on("exit", (code) => (exited = code));
+  child.stdout.on("data", (chunk: Buffer) => (output += chunk));
+  child.stderr.on("data", (chunk: Buffer) => (output += chunk));
+  try {
+    const client = new Client(`http://localhost:${port}`);
+    const answered = async () => exited !== undefined || (await client.overview()).operator;
+    await until("the clone to answer", answered, 240_000).catch((error: Error) => {
+      throw new Error(`${error.message}\n${output.slice(-1_500)}`);
+    });
+    assert(exited === undefined, `It stopped with code ${exited}:\n${output.slice(-1_500)}`);
+    const page = await (await fetch(client.url)).text();
+    assert(page.includes('<div id="root">'), "The console was not served");
+    return (await client.ready()).samples.vault as string;
+  } finally {
+    // The whole process group, so that the service under pnpm stops too.
+    if (exited === undefined) process.kill(-child.pid!, "SIGTERM");
+    await sleep(1_500);
+    rmSync(directory, { recursive: true, force: true, maxRetries: 5 });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -797,12 +813,15 @@ async function adoption(fresh: RunningService): Promise<void> {
 say(`Sluice verification, ${new Date().toISOString()}`);
 say(`Commit ${git("rev-parse", "--short", "HEAD").trim()}, Node ${process.version}, Stellar testnet`);
 
-execFileSync("pnpm", ["build"], { cwd: ROOT, stdio: "pipe" });
 await check(0, "Types and unit tests pass", () => {
   execFileSync("pnpm", ["typecheck"], { cwd: ROOT, stdio: "pipe" });
   execFileSync("pnpm", ["test"], { cwd: ROOT, stdio: "pipe" });
 });
 
+if (!existsSync(chromium.executablePath())) {
+  console.log("Installing the browser used for the interface checks...");
+  execFileSync("pnpm", ["exec", "playwright", "install", "chromium"], { cwd: ROOT, stdio: "inherit" });
+}
 const browser = await chromium.launch();
 const services: RunningService[] = [];
 try {

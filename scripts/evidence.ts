@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import Database from "better-sqlite3";
-import { ROOT } from "./lib.ts";
+import { onHorizon, ROOT } from "./lib.ts";
 import { ENOUGH, OUTSIDE } from "./outside.ts";
 import type { WithdrawalRow } from "../packages/server/src/store.ts";
 import { proofBlock, type ProofBlock } from "../packages/server/src/views.ts";
@@ -20,7 +20,11 @@ const setting = db.prepare("SELECT value FROM settings WHERE key = 'contracts'")
 db.close();
 
 const explorerUrl = "https://stellar.expert/explorer/testnet";
-const all = rows.map((row) => proofBlock(row, { explorerUrl }));
+// The test network is reset now and then. What it no longer has is not evidence.
+const present = await Promise.all(rows.map((row) => onHorizon(row.hash!)));
+const gone = present.filter((found) => !found).length;
+if (gone > 0) console.log(`Left out, because the network no longer has them: ${gone}`);
+const all = rows.filter((_, index) => present[index]).map((row) => proofBlock(row, { explorerUrl }));
 const isOutside = (proof: ProofBlock) => proof.destination.class === "muxed-contract" && OUTSIDE.includes(proof.destination.base);
 const outside = all.filter(isOutside);
 const proofs = all.filter((proof) => !isOutside(proof));

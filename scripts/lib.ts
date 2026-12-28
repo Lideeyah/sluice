@@ -69,6 +69,18 @@ export async function recorded(hash: string): Promise<LedgerFact> {
   throw new Error(`${hash} has no transfer event`);
 }
 
+/** Whether a transaction is on the network now, and succeeded. */
+export async function onHorizon(hash: string): Promise<boolean> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch(`${HORIZON}/transactions/${hash}`);
+    if (response.ok) return ((await response.json()) as { successful: boolean }).successful;
+    if (response.status === 404 && attempt >= 2) return false;
+    await sleep(1_500);
+  }
+  // No answer is not the same as "not found".
+  throw new Error(`Horizon did not answer for ${hash}`);
+}
+
 async function horizon(path: string): Promise<Json> {
   return until(`Horizon to answer ${path}`, async () => {
     const response = await fetch(`${HORIZON}${path}`);

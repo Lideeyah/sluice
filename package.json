@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
   },
   "packageManager": "pnpm@12.31.0",
   "scripts": {
@@ -18,10 +18,10 @@
     "test:live": "pnpm --filter @sluice/server test:live",
     "test:contracts": "cargo test --manifest-path contracts/Cargo.toml",
     "contracts:build": "node scripts/build-contracts.mjs",
-    "matrix": "tsx scripts/settle-matrix.ts",
-    "interop": "tsx scripts/interop.ts",
-    "evidence": "tsx scripts/evidence.ts",
-    "verify": "tsx scripts/verify.ts"
+    "matrix": "node scripts/setup.mjs && tsx scripts/settle-matrix.ts",
+    "interop": "node scripts/setup.mjs && tsx scripts/interop.ts",
+    "evidence": "node scripts/setup.mjs && tsx scripts/evidence.ts",
+    "verify": "node scripts/setup.mjs && tsx scripts/verify.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
