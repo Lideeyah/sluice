@@ -1,6 +1,6 @@
-Sluice verification, 2026-12-27T23:45:15.975Z
-Commit ab9b4c2, Node v24.13.0, Stellar testnet
-PASS  0  Types and unit tests pass (4.3s)
+Sluice verification, 2026-12-28T09:18:26.182Z
+Commit dcfd435, Node v24.13.0, Stellar testnet
+PASS  0  Types and unit tests pass (3.7s)
 
 Routing correctness
 PASS  1  Each address class is recognised, with ids decoded exactly (0.0s)
@@ -10,48 +10,50 @@ PASS  4  A classic operation is never built for a contract destination (0.0s)
           8 transactions decoded from their encoded bytes
 
 Live ledger
-PASS  5  A transfer to a muxed contract address settles on testnet (15.4s)
-          bda4151806e9cdb4318e39fea5a19d116c959fee157e240399aa234999c6351f
-PASS  6  The recorded to_muxed_id is the id in the address (0.6s)
-          to_muxed_id 9223452123374234517 in ledger 6478299
+PASS  5  A transfer to a muxed contract address settles on testnet (16.1s)
+          e7c33cc92d7519a3822d85c2ea96a4d12b34c7581e1d92affaa370990b330626
+PASS  6  The recorded to_muxed_id is the id in the address (1.0s)
+          to_muxed_id 9223442269196577374 in ledger 6485177
 PASS  7  The vault credits that customer and no other (1.2s)
-PASS  8  A transfer settles for each of the four address classes (28.6s)
-          muxed-contract  bda4151806e9cdb4318e39fea5a19d116c959fee157e240399aa234999c6351f
-          classic         8e9cda3dc3ffc78fa3194f8b19a72e3b778ac68f7b36ac34b7e4fd42e023cd7b
-          muxed           0ae5670610194ec00de55dcd56ba9cd0dc90643c8fe8ea589f7c407675aa39a5
-          contract        6917e90da0fefc7588f5909299e01ed831bd67493f27512fd0e7579ff8897e20
-PASS  9  Repeating a release never submits twice (20.6s)
+PASS  8  A transfer settles for each of the four address classes (26.8s)
+          muxed-contract  e7c33cc92d7519a3822d85c2ea96a4d12b34c7581e1d92affaa370990b330626
+          classic         839ce90e0f7d1b51fb31103092dc631795b6c1159da988c141cfc6f6c07a6958
+          muxed           2bb3e1c1c66caaa7c5750263a32a85eaa74e38ba08b347ae4e8dee2a068b8de7
+          contract        f9c9c639ddd6d8c432c52962503ff3a290ae01ce77e7526c770bf8308236c3a5
+PASS  9  Repeating a release never submits twice (22.0s)
           6 release requests, 1 transaction from the paying account
 
 Interface
-PASS 13  The seven-step walk completes in the console on an empty database (38.2s)
+PASS 13  The seven-step walk completes in the console on an empty database (37.0s)
           2 clicks from first screen to receipt, nothing typed
-          8099b837f3a809384b6d0f98ffbae248305b42ffcfa89e6a73433ad06ec5ccc3
+          2b1b9b23ba4251b75addd9236bb3ae65a7e39d1ef8311a700c1950a92e23b11a
 PASS 14  The route card answers a muxed contract address within 500ms (0.6s)
-          3ms
-PASS 15  The receipt appears only once the ledger's record has arrived (11.8s)
-PASS 22  A slow, older reading never replaces a newer one (25.9s)
-PASS 16  The main flow uses no protocol terms (0.7s)
+          5ms
+PASS 15  The receipt appears only once the ledger's record has arrived (10.8s)
+PASS 22  A slow, older reading never replaces a newer one (26.4s)
+PASS 16  The main flow uses no protocol terms (0.6s)
           13 screens read
-PASS 17  No serious or critical accessibility problems on any route (28.1s)
+PASS 17  No serious or critical accessibility problems on any route (28.4s)
           13 screens, and 19 controls reached by keyboard
-PASS 18  Every route is captured in light and dark at 1280x800 (22.3s)
+PASS 18  Every route is captured in light and dark at 1280x800 (24.2s)
 
 Design conformance
 PASS 19  Every colour, type size, radius and spacing value is a design token (0.0s)
           212 values checked in the compiled CSS
-PASS 20  Reduced motion keeps the fades and drops every movement (0.9s)
+PASS 23  Only open fonts are shipped, and one mark is used everywhere (1.0s)
+          5 font files, all under the SIL Open Font License 1.1
+PASS 20  Reduced motion keeps the fades and drops every movement (1.2s)
 
 Adoption
-PASS 21  The documented install line and example work, and the old path does not (19.2s)
-          84268901d0d9ab2475e41efff0a79ce4adc0d6fd76468fe505b36c10f3ab1e63
+PASS 21  The documented install line and example work, and the old path does not (32.9s)
+          2195bca8ee183476d0e3b7d9dc834ef9f7ff47b6c93881ce30198e52ba94c8cd
 
 Completeness
-PASS 10  Every hash in the documents and the evidence is on the live network (7.6s)
+PASS 10  Every hash in the documents and the evidence is on the live network (7.9s)
           18 hashes found on Horizon, 9 proofs matched to their events
 PASS 11  Nothing in the repository is unfinished or made up (0.1s)
-          96 files read
-PASS 12  A clean clone installs, builds and starts with one command (39.9s)
-          pnpm start, then a funded account and vault CCRAD6XKUVLQOHH5RJLQZDDQMOEFJ36D2ZIW2JSABVHTAXTLEI7FNGN3
+          97 files read
+PASS 12  A clean clone installs, builds and starts with one command (45.1s)
+          pnpm start, then a funded account and vault CBUQEDAIEGIGVH5R2RTCHF553BJPIIXNE7BRVY44HIC5YAHNSSYPCSU7
 
 All checks passed.
