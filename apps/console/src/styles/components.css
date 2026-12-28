@@ -64,6 +64,9 @@
   color: var(--action);
   flex: none;
 }
+.mark svg {
+  display: block;
+}
 
 .nav {
   display: grid;
@@ -671,26 +674,26 @@
   border-left: 4px solid var(--state-neutral);
 }
 
-/* The mark, drawn once */
+/* The mark, drawn once: three streams, the two leaves of the gate, the outflow.
+   A dash longer than any of the strokes hides them until it slides in. */
 
-.mark--draw .mark__in {
-  stroke-dasharray: 1;
+.mark--draw path {
+  stroke-dasharray: 12;
   animation: draw var(--slow) var(--ease) backwards;
 }
-.mark--draw .mark__in:nth-child(2) {
+.mark--draw path:nth-child(2) {
   animation-delay: 60ms;
 }
-.mark--draw .mark__in:nth-child(3) {
+.mark--draw path:nth-child(3) {
   animation-delay: 120ms;
 }
-.mark--draw .mark__upper {
+.mark--draw path:nth-child(4) {
   animation: close-down 240ms var(--ease) 440ms backwards;
 }
-.mark--draw .mark__lower {
+.mark--draw path:nth-child(5) {
   animation: close-up 240ms var(--ease) 440ms backwards;
 }
-.mark--draw .mark__out {
-  stroke-dasharray: 1;
+.mark--draw path:nth-child(6) {
   animation: draw var(--base) var(--ease) 680ms backwards;
 }
 

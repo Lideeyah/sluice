@@ -94,7 +94,7 @@ function page(all: ProofBlock[]): string {
       const bytes = readFileSync(resolve(ROOT, `apps/console/public${font}`));
       return `url("data:font/woff2;base64,${bytes.toString("base64")}")`;
     });
-  const mark = read("public/mark.svg").replace(' color="#1B5E8C"', ' class="mark" width="64" height="64" aria-hidden="true"');
+  const mark = read("src/mark.svg");
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -107,7 +107,7 @@ ${css}
   </head>
   <body>
     <main class="content content--reading">
-      ${mark.trim()}
+      <div class="mark" style="width: 64px; height: 64px" aria-hidden="true">${mark.trim()}</div>
       <h1 class="t-display">Withdrawals the public ledger confirms</h1>
       <p>Each entry is a transfer Sluice sent on Stellar's public test network. Every link opens an explorer run by someone else, where the amount, the destination and the customer number can be checked without trusting this page.</p>
 ${all.map(block).join("\n")}
